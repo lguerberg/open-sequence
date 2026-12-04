@@ -4,6 +4,11 @@ What changed in each release, one section per version.
 
 The API is additive: fields and endpoints are added, nothing is removed or repurposed without a new version path, and a definition's `schema_version` is read forever. A deprecation is marked on the affected page with a callout and a date. OpenSequence is pre-1.0, so a minor version may still change the API; this file says when it does.
 
+## 0.3.6
+
+- Fix: `match_replies_outside_thread` now works for SMTP and IMAP mailboxes. The inbox poll dropped every message that named no email of ours before the engine could match it by the contact's address, so the setting had no effect. With it on, an email from an enrolled contact to the sender's mailbox counts as a reply. This is what makes replies count on relays that replace the Message-ID on the way out (AgentMail over Amazon SES).
+- No migration. SDK unchanged (0.3.0).
+
 ## 0.3.5
 
 - Reply-To for email. `PATCH /v1/senders/{id}/channels/email` takes `reply_to`, a list of up to five addresses; every email the channel sends carries them in a `Reply-To` header, so replies also reach an inbox other than the sending one. Keep the sending address in the list: replies are read from the sending mailbox only, and `exit_on: reply` depends on it. `null` removes it, and saving the mailbox again keeps it. See [Send replies to another inbox too](https://docs.opensequence.dev/docs/modules/email#send-replies-to-another-inbox-too-reply-to).

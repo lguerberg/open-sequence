@@ -56,6 +56,12 @@ export interface InboundScope {
   /** The sender's own address, lower-case. */
   self: string;
   includeBodies: boolean;
+  /**
+   * Also report a message that names no email of ours. Some relays (AgentMail over Amazon SES)
+   * replace our Message-ID on the way out, so a real reply names an id we never stored; the
+   * engine then matches it by the contact's address instead.
+   */
+  outsideThread?: boolean;
   now: () => Date;
 }
 
@@ -126,7 +132,8 @@ export async function classifyInbound(
     };
   }
 
-  if (threadRef === undefined && inReplyTo === undefined) return null;
+  const linked = threadRef !== undefined || inReplyTo !== undefined;
+  if (!linked && !scope.outsideThread) return null;
 
   // An auto-reply's "back on" date sits in its text; read it even when bodies are not kept.
   const auto = isAutoReplyHeaders(meta.header, meta.subject);
@@ -138,7 +145,8 @@ export async function classifyInbound(
     externalId: meta.externalId,
     occurredAt,
     from,
-    to: bareAddress(meta.to),
+    // Outside a thread the mailbox read is the one written to, whatever order To lists (a Reply-To with several addresses).
+    to: linked ? bareAddress(meta.to) : scope.self,
     threadRef,
     subject: meta.subject,
     inReplyTo: inReplyTo ? scope.ours.get(inReplyTo) : meta.referenced[0],
