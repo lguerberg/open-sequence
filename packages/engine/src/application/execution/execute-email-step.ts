@@ -38,7 +38,9 @@ export async function executeEmailStep(deps: Deps, runId: string, attempt: numbe
   const domain = channel.address.split('@')[1] ?? 'opensequence.local';
   const messageId = messageIdFor(env, domain);
   const unsubscribe = env.template.unsubscribe_url!;
-  const headers = { 'List-Unsubscribe': `<${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
+  const headers: Record<string, string> = { 'List-Unsubscribe': `<${unsubscribe}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
+  const replyTo = replyToOf(channel.config);
+  if (replyTo) headers['Reply-To'] = replyTo;
   const provider = EMAIL_PROVIDER;
   const channelRef = { projectId: run.projectId, senderId: ctx.sender.id, channelId: channel.id, connectionId: channel.connectionId ?? undefined, address: channel.address, config: channel.config };
 
@@ -102,6 +104,12 @@ export async function executeEmailStep(deps: Deps, runId: string, attempt: numbe
     deps.log.warn({ runId, attempt, err: message }, 'email send failed, will retry');
     return 'retry';
   }
+}
+
+/** The channel's `reply_to` setting as a header value, or nothing when it is unset or holds no address. */
+export function replyToOf(config: Record<string, unknown>): string | undefined {
+  const list = Array.isArray(config['reply_to']) ? config['reply_to'].filter((a): a is string => typeof a === 'string' && /^[^\s@<>,]+@[^\s@<>,]+$/.test(a)) : [];
+  return list.length ? list.join(', ') : undefined;
 }
 
 async function loadParams(deps: Deps, env: StepEnv): Promise<Record<string, unknown>> {

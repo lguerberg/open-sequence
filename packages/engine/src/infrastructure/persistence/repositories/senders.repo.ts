@@ -1,4 +1,4 @@
-import { and, asc, count, eq, gt, gte, max } from 'drizzle-orm';
+import { and, asc, count, eq, gt, gte, max, sql } from 'drizzle-orm';
 import type { Sender, SenderChannel } from '../../../domain/entities.js';
 import type { ListOptions, Page, SenderRepository } from '../../../domain/repositories.js';
 import { decodeCursor, page, type DbOrTx } from '../db.js';
@@ -85,6 +85,16 @@ export class DrizzleSenderRepository implements SenderRepository {
 
   async updateChannel(id: string, patch: Partial<Pick<SenderChannel, 'status' | 'dailyLimit' | 'weeklyLimit' | 'minGapSeconds' | 'optedInAt' | 'config' | 'connectionId'>>): Promise<SenderChannel> {
     const [row] = await this.db.update(senderChannels).set({ ...patch, updatedAt: new Date() }).where(eq(senderChannels.id, id)).returning();
+    return row!;
+  }
+
+  async mergeChannelConfig(id: string, patch: Record<string, unknown>): Promise<SenderChannel> {
+    // jsonb `||` merges in the statement itself; the query builder has no jsonb merge.
+    const [row] = await this.db
+      .update(senderChannels)
+      .set({ config: sql`${senderChannels.config} || ${JSON.stringify(patch)}::jsonb`, updatedAt: new Date() })
+      .where(eq(senderChannels.id, id))
+      .returning();
     return row!;
   }
 

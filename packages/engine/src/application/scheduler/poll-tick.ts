@@ -56,14 +56,14 @@ export async function pollChannel(deps: Deps, channel: SenderChannel, now: Date)
     const mail = await deps.providers.email.poll({ channel: ref, cursor: cursorOf(config, CURSOR_KEY), threadRefs, messageIds, includeBodies });
     if (mail.events.length) await ingestInboundEvents(deps, channel.projectId, EMAIL_PROVIDER, mail.events);
     config = { ...config, [CURSOR_KEY]: mail.cursor };
-    await repos.senders.updateChannel(channel.id, { config });
+    await repos.senders.mergeChannelConfig(channel.id, { [CURSOR_KEY]: mail.cursor });
     events += mail.events.length;
   }
 
   const lastHealth = typeof config['last_health_at'] === 'string' ? Date.parse(config['last_health_at']) : 0;
   if (now.getTime() - lastHealth >= HEALTH_EVERY_MS) {
     const status = await deps.providers.email.health(ref);
-    await repos.senders.updateChannel(channel.id, { config: { ...config, last_health_at: now.toISOString() } });
+    await repos.senders.mergeChannelConfig(channel.id, { last_health_at: now.toISOString() });
     await setChannelStatus(deps, channel.id, status);
   }
   return events;

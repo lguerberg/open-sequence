@@ -20,6 +20,13 @@ export const channelPatchSchema = z
     min_gap_seconds: z.number().int().min(0).max(86_400).optional(),
     opted_in: z.boolean().optional(),
     status: z.enum(['active', 'paused']).optional(),
+    reply_to: z
+      .array(z.string().trim().toLowerCase().email())
+      .min(1)
+      .max(5)
+      .nullable()
+      .optional()
+      .describe('Email only. Addresses put in the Reply-To header of every email this channel sends, so a reply also reaches them (for example the rep\'s main inbox). Keep the sending address in the list, or the service cannot see replies and `exit_on: reply` stops working. `null` removes the header.'),
   })
   .strict();
 export type ChannelPatch = z.input<typeof channelPatchSchema>;

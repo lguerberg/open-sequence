@@ -90,7 +90,10 @@ export async function senderRoutes(fastify: FastifyInstance, ctx: AppContext) {
       const { config, secrets } = splitSmtpCredentials({ smtp, imap });
       const connection = await ctx.auth.savePasswordConnection({ tenantId: projectId, ownerId: sender.id, provider: 'smtp', account: address, config, secrets });
       // A new mailbox starts reading from its current position; the previous mailbox's cursor means nothing here.
-      return ok(reply, await setChannel(ctx.deps, projectId, sender.id, { channel: 'email', address, connectionId: connection.id, status: 'active', config: { provider: 'smtp', imap_cursor: null } }));
+      // Reply-To is the sender's choice, not the mailbox's: reconnecting (a new password) keeps it.
+      const previous = await ctx.deps.uow.repos.senders.channel(sender.id, 'email');
+      const replyTo = previous?.config['reply_to'];
+      return ok(reply, await setChannel(ctx.deps, projectId, sender.id, { channel: 'email', address, connectionId: connection.id, status: 'active', config: { provider: 'smtp', imap_cursor: null, ...(Array.isArray(replyTo) && replyTo.length ? { reply_to: replyTo } : {}) } }));
     },
   });
 

@@ -17,6 +17,13 @@ export async function patchChannel(deps: Deps, projectId: string, senderId: stri
     if (d.min_gap_seconds !== undefined) update.minGapSeconds = d.min_gap_seconds;
     if (d.opted_in !== undefined) update.optedInAt = d.opted_in ? deps.clock.now() : null;
     if (d.status !== undefined) update.status = d.status;
+    if (d.reply_to !== undefined) {
+      if (channel !== 'email') throw invalid('INVALID_CHANNEL', 'reply_to: only the email channel has a Reply-To.');
+      const config = { ...existing.config };
+      if (d.reply_to === null) delete config['reply_to'];
+      else config['reply_to'] = [...new Set(d.reply_to)];
+      update.config = config;
+    }
     return repos.senders.updateChannel(existing.id, update);
   });
 }
