@@ -8349,6 +8349,24 @@
                       "active",
                       "paused"
                     ]
+                  },
+                  "reply_to": {
+                    "description": "Email only. Addresses put in the Reply-To header of every email this channel sends, so a reply also reaches them (for example the rep's main inbox). Keep the sending address in the list, or the service cannot see replies and `exit_on: reply` stops working. `null` removes the header.",
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "email",
+                          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "additionalProperties": false

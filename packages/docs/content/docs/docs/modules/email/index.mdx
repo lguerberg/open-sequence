@@ -134,4 +134,16 @@ The service reads only the IMAP inbox, only new messages, and only messages that
 
 Every 15 minutes the service signs in again. A refused login sets the channel to `credentials_needed` and email steps skip until you save the mailbox again.
 
+## Send replies to another inbox too (Reply-To)
+
+When the sending mailbox is not the one the rep reads (a cold-outreach domain, an agent inbox), set `reply_to` on the channel. Every email the channel sends then carries a `Reply-To` header with those addresses, and a reply reaches all of them:
+
+```bash
+curl -X PATCH "$OSEQ_URL/v1/senders/u_42/channels/email" \
+  -H "authorization: Bearer $OSEQ_KEY" -H 'content-type: application/json' \
+  -d '{"reply_to": ["max@outbound.example.com", "max@example.com"]}'
+```
+
+Keep the sending address in the list. The service reads replies from the sending mailbox only, so a Reply-To without it sends every reply elsewhere: the service never sees them, and `exit_on: reply` stops working. Up to five addresses; `"reply_to": null` removes the header. Saving the mailbox again (`PUT .../channels/email`) keeps the setting. It applies to emails sent from then on.
+
 `DELETE /v1/senders/{id}/channels/email` (`oseq.senders.deleteChannel(id, 'email')`) removes the channel and deletes the passwords.

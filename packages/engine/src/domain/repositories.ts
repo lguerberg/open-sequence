@@ -63,6 +63,8 @@ export interface SenderRepository {
   channelByAddress(projectId: string, channel: string, address: string): Promise<SenderChannel | null>;
   upsertChannel(c: Omit<SenderChannel, 'createdAt' | 'updatedAt'>): Promise<SenderChannel>;
   updateChannel(id: string, patch: Partial<Pick<SenderChannel, 'status' | 'dailyLimit' | 'weeklyLimit' | 'minGapSeconds' | 'optedInAt' | 'config' | 'connectionId'>>): Promise<SenderChannel>;
+  /** Sets only these keys of the channel's config, keeping the others as they are in the row now (a poll must not undo a settings change made meanwhile). */
+  mergeChannelConfig(id: string, patch: Record<string, unknown>): Promise<SenderChannel>;
   deleteChannel(senderId: string, channel: string): Promise<void>;
   /** Channels of one kind and status across all projects, oldest first (the poll job). */
   listChannels(channel: string, status: string, limit: number): Promise<SenderChannel[]>;

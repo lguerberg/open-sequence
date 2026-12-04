@@ -4,6 +4,12 @@ What changed in each release, one section per version.
 
 The API is additive: fields and endpoints are added, nothing is removed or repurposed without a new version path, and a definition's `schema_version` is read forever. A deprecation is marked on the affected page with a callout and a date. OpenSequence is pre-1.0, so a minor version may still change the API; this file says when it does.
 
+## 0.3.5
+
+- Reply-To for email. `PATCH /v1/senders/{id}/channels/email` takes `reply_to`, a list of up to five addresses; every email the channel sends carries them in a `Reply-To` header, so replies also reach an inbox other than the sending one. Keep the sending address in the list: replies are read from the sending mailbox only, and `exit_on: reply` depends on it. `null` removes it, and saving the mailbox again keeps it. See [Send replies to another inbox too](https://docs.opensequence.dev/docs/modules/email#send-replies-to-another-inbox-too-reply-to).
+- Fix: the inbox poll and the health check now write only their own keys of a channel's config, so a settings change made while a poll runs is no longer undone.
+- No migration. SDK unchanged (0.3.0).
+
 ## 0.3.4
 
 - A meeting an Allo AI agent books on a call now counts as a booked meeting. When an outbound `call.completed` webhook carries the `meeting_booked` tag, the service records a `meeting_booked` signal for the contact whose phone was called (the attendee email is whatever the contact said aloud, so the phone is the key). A sequence that lists `meeting_booked` in `exit_on` exits, even when the call step keeps the contact in with `exit_on_connect: false`.
