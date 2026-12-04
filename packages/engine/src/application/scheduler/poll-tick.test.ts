@@ -15,7 +15,7 @@ describe('pollChannel', () => {
   afterAll(closeTestDb);
 
   it('reads from imap_cursor, records events as smtp, checks health', async () => {
-    const polled: Array<{ cursor: string | null; config: Record<string, unknown> }> = [];
+    const polled: Array<{ cursor: string | null; config: Record<string, unknown>; outsideThread: boolean | undefined }> = [];
     const health: ChannelRef[] = [];
     const deps = makeTestDeps({
       providers: {
@@ -23,7 +23,7 @@ describe('pollChannel', () => {
           send: async () => ({ providerId: 'x', threadRef: 'x' }),
           findSent: async () => null,
           poll: async (req) => {
-            polled.push({ cursor: req.cursor, config: req.channel.config });
+            polled.push({ cursor: req.cursor, config: req.channel.config, outsideThread: req.outsideThread });
             return {
               events: [
                 {
@@ -55,7 +55,7 @@ describe('pollChannel', () => {
 
     expect(await pollChannel(deps, channel, new Date())).toBe(1);
     expect(polled).toEqual([
-      { cursor: '7:40', config: expect.objectContaining({ provider: 'smtp' }) },
+      { cursor: '7:40', config: expect.objectContaining({ provider: 'smtp' }), outsideThread: false },
     ]);
     expect(health).toHaveLength(1);
 
@@ -70,6 +70,7 @@ describe('pollChannel', () => {
 
   it('asks for reply bodies and stores them only when the project keeps them', async () => {
     const asked: Array<boolean | undefined> = [];
+    const outside: Array<boolean | undefined> = [];
     let n = 0;
     const deps = makeTestDeps({
       providers: {
@@ -78,6 +79,7 @@ describe('pollChannel', () => {
           findSent: async () => null,
           poll: async (req) => {
             asked.push(req.includeBodies);
+            outside.push(req.outsideThread);
             n++;
             return {
               events: [
@@ -113,6 +115,7 @@ describe('pollChannel', () => {
     await pollChannel(deps, channel, new Date());
 
     expect(asked).toEqual([false, true]);
+    expect(outside).toEqual([true, true]);
     const inbound = (await deps.uow.repos.messages.byContact(seed.contactIds[0]!, 10)).filter((m) => m.direction === 'in');
     expect(inbound.map((m) => [m.providerId, m.body]).sort()).toEqual([
       [`reply-1-${channel.id}@acme.com`, null],

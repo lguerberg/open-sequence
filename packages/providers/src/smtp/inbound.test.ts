@@ -160,6 +160,39 @@ describe('replies', () => {
   });
 });
 
+describe('replies outside our threads (outsideThread)', () => {
+  // A relay that rewrites our Message-ID (AgentMail over Amazon SES): the reply names an id we never stored.
+  const rewritten = () =>
+    Buffer.from(
+      [
+        'From: Dana <dana@acme.com>',
+        'To: maxwell@example.com, rep@example.com',
+        'Subject: Re: Hello',
+        'Message-ID: <reply-1@acme.com>',
+        'In-Reply-To: <0100abc@email.amazonses.com>',
+        'References: <0100abc@email.amazonses.com>',
+        'Date: Mon, 12 Oct 2026 10:00:00 +0000',
+        'Content-Type: text/plain; charset=utf-8',
+        '',
+        'Yes, interested.',
+      ].join('\r\n')
+    );
+
+  it('reports it, addressed to the mailbox read, when asked', async () => {
+    const source = rewritten();
+    const meta = await metaFromSource(source);
+    const event = await classifyInbound(meta, { ...scope, outsideThread: true }, async () => source);
+    expect(event).toMatchObject({ kind: 'reply', from: 'dana@acme.com', to: 'rep@example.com', threadRef: undefined, inReplyTo: '0100abc@email.amazonses.com' });
+  });
+
+  it('still drops it by default, and drops the sender own mail either way', async () => {
+    const source = rewritten();
+    expect(await classifyInbound(await metaFromSource(source), scope, async () => source)).toBeNull();
+    const own = Buffer.from(source.toString().replace('From: Dana <dana@acme.com>', 'From: Rep <rep@example.com>'));
+    expect(await classifyInbound(await metaFromSource(own), { ...scope, outsideThread: true }, async () => own)).toBeNull();
+  });
+});
+
 describe('IMAP plumbing', () => {
   it('unfolds a HEADER.FIELDS block', () => {
     const block = Buffer.from(

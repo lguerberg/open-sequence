@@ -52,8 +52,10 @@ export async function pollChannel(deps: Deps, channel: SenderChannel, now: Date)
     const { threadRefs, messageIds } = await repos.messages.outboundThreadRefs(channel.senderId, 'email', new Date(now.getTime() - THREAD_WINDOW_MS));
     // Bodies are read only for projects that keep them; the ingest stores them under the same setting.
     const project = await repos.projects.byId(channel.projectId);
-    const includeBodies = project ? effectiveSettings(project).store_inbound_bodies : false;
-    const mail = await deps.providers.email.poll({ channel: ref, cursor: cursorOf(config, CURSOR_KEY), threadRefs, messageIds, includeBodies });
+    const settings = project ? effectiveSettings(project) : null;
+    const includeBodies = settings?.store_inbound_bodies ?? false;
+    const outsideThread = settings?.match_replies_outside_thread ?? false;
+    const mail = await deps.providers.email.poll({ channel: ref, cursor: cursorOf(config, CURSOR_KEY), threadRefs, messageIds, includeBodies, outsideThread });
     if (mail.events.length) await ingestInboundEvents(deps, channel.projectId, EMAIL_PROVIDER, mail.events);
     config = { ...config, [CURSOR_KEY]: mail.cursor };
     await repos.senders.mergeChannelConfig(channel.id, { [CURSOR_KEY]: mail.cursor });

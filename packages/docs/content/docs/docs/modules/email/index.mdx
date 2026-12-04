@@ -130,7 +130,7 @@ A URL that is not `https` or has no `{token}` is refused with `INVALID_SETTINGS`
 
 ## How replies are read
 
-The service reads only the IMAP inbox, only new messages, and only messages that answer an email it sent from this mailbox in the last 30 days. Everything else is skipped and never stored. An out-of-office reply pauses the enrollment until the return date it mentions, or for seven days. Reply bodies are not stored. Meetings booked elsewhere are invisible to the service: report them with `POST /v1/contacts/{id}/events`.
+The service reads only the IMAP inbox, only new messages, and only messages that answer an email it sent from this mailbox in the last 30 days. Everything else is skipped and never stored. An out-of-office reply pauses the enrollment until the return date it mentions, or for seven days. Reply bodies are not stored. Some relays replace the Message-ID on the way out (AgentMail, which sends through Amazon SES, does), so a real reply names an id the service never stored and is skipped. For those mailboxes set the project setting `match_replies_outside_thread` to `true`: an email from an enrolled contact to the sender's mailbox then counts as a reply, in a thread or not. Meetings booked elsewhere are invisible to the service: report them with `POST /v1/contacts/{id}/events`.
 
 Every 15 minutes the service signs in again. A refused login sets the channel to `credentials_needed` and email steps skip until you save the mailbox again.
 

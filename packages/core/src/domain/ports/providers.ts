@@ -56,7 +56,7 @@ export interface EmailProvider {
    * Pull adapters are polled with a cursor; `threadRefs` scopes the read to threads we started.
    * `includeBodies` carries the project's `store_inbound_bodies`: read reply text only when it is on.
    */
-  poll?(req: { channel: ChannelRef; cursor: string | null; threadRefs: string[]; messageIds: string[]; includeBodies?: boolean }): Promise<{ events: InboundEvent[]; cursor: string | null }>;
+  poll?(req: { channel: ChannelRef; cursor: string | null; threadRefs: string[]; messageIds: string[]; includeBodies?: boolean; /** Also report mail that names no email of ours (the project's `match_replies_outside_thread`); the engine keeps only mail from an enrolled contact. */ outsideThread?: boolean }): Promise<{ events: InboundEvent[]; cursor: string | null }>;
   health(channel: ChannelRef): Promise<'active' | 'credentials_needed' | 'restricted'>;
 }
 

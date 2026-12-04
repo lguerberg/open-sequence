@@ -130,6 +130,7 @@ export class SmtpEmailProvider implements EmailProvider {
     threadRefs: string[];
     messageIds: string[];
     includeBodies?: boolean;
+    outsideThread?: boolean;
   }): Promise<{ events: InboundEvent[]; cursor: string | null }> {
     const creds = await smtpCredentialsFor(this.secrets, req.channel);
     const scope = {
@@ -137,6 +138,7 @@ export class SmtpEmailProvider implements EmailProvider {
       threads: indexIds(req.threadRefs),
       self: req.channel.address.toLowerCase(),
       includeBodies: this.includeBodies ?? req.includeBodies ?? false,
+      outsideThread: req.outsideThread ?? false,
       now: this.now,
     };
     try {
