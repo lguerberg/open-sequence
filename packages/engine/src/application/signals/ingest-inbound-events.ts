@@ -153,9 +153,10 @@ async function matchReply(repos: Repositories, projectId: string, settings: Effe
       return contact ? { contact, senderId: run.senderId, run } : null;
     }
     if (!settings.match_replies_outside_thread) return null;
-    const contact = await repos.contacts.byEmail(projectId, event.from);
     const channel = await repos.senders.channelByAddress(projectId, 'email', event.to);
-    return contact && channel ? { contact, senderId: channel.senderId, run: null } : null;
+    if (!channel) return null;
+    const contact = await contactWritingTo(repos, projectId, event.from, channel.senderId);
+    return contact ? { contact, senderId: channel.senderId, run: null } : null;
   }
   if (event.channel === 'sms') {
     const contact = await repos.contacts.byPhone(projectId, event.from);
@@ -163,6 +164,19 @@ async function matchReply(repos: Repositories, projectId: string, settings: Effe
     return contact && channel ? { contact, senderId: channel.senderId, run: null } : null;
   }
   return null;
+}
+
+/**
+ * Outside a thread the contact is found by address, and one address can belong to several contacts
+ * (a CRM sync and a manual import, each with its own external id). The one this sender is running a
+ * sequence for wins, then one with any active enrollment, then the oldest.
+ */
+async function contactWritingTo(repos: Repositories, projectId: string, email: string, senderId: string): Promise<Contact | null> {
+  const { items } = await repos.contacts.list(projectId, { email, limit: 20 });
+  if (items.length <= 1) return items[0] ?? null;
+  const active = await repos.enrollments.activeByContacts(projectId, items.map((c) => c.id));
+  const pick = active.find((e) => e.senderId === senderId) ?? active[0];
+  return (pick && items.find((c) => c.id === pick.contactId)) ?? [...items].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())[0]!;
 }
 
 async function runByMessageId(repos: Repositories, projectId: string, messageId: string | undefined): Promise<Run | null> {

@@ -4,6 +4,11 @@ What changed in each release, one section per version.
 
 The API is additive: fields and endpoints are added, nothing is removed or repurposed without a new version path, and a definition's `schema_version` is read forever. A deprecation is marked on the affected page with a callout and a date. OpenSequence is pre-1.0, so a minor version may still change the API; this file says when it does.
 
+## 0.3.7
+
+- Fix: a reply matched outside a thread (`match_replies_outside_thread`) now goes to the right contact when several contacts share the address, for example one from a CRM sync and one from an import. The contact the sender is running a sequence for wins, then any contact with an active enrollment, then the oldest. Before this the lookup took whichever row Postgres returned first, so the reply could land on a contact with no enrollment and exit nothing.
+- No migration. SDK unchanged (0.3.0).
+
 ## 0.3.6
 
 - Fix: `match_replies_outside_thread` now works for SMTP and IMAP mailboxes. The inbox poll dropped every message that named no email of ours before the engine could match it by the contact's address, so the setting had no effect. With it on, an email from an enrolled contact to the sender's mailbox counts as a reply. This is what makes replies count on relays that replace the Message-ID on the way out (AgentMail over Amazon SES).
