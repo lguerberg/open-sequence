@@ -3,7 +3,7 @@ import { ensureBuiltins, type ChannelRef } from '@opensequence/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { closeTestDb, migrateTestDb } from '../../test/db.js';
 import { makeTestDeps } from '../../test/engine-stubs.js';
-import { seedSequence } from '../../test/seed.js';
+import { enrollmentRow, seedSequence } from '../../test/seed.js';
 import { setChannel } from '../senders/set-channel.js';
 import { pollChannel } from './poll-tick.js';
 
@@ -121,5 +121,49 @@ describe('pollChannel', () => {
       [`reply-1-${channel.id}@acme.com`, null],
       [`reply-2-${channel.id}@acme.com`, 'Thursday works.'],
     ]);
+  });
+  it('outside a thread, credits the contact this sender is running a sequence for when two share the address', async () => {
+    const deps = makeTestDeps({
+      providers: {
+        email: {
+          send: async () => ({ providerId: 'x', threadRef: 'x' }),
+          findSent: async () => null,
+          poll: async (req) => ({
+            events: [
+              {
+                kind: 'reply',
+                channel: 'email',
+                externalId: `rewritten-${req.channel.channelId}@ses.example`,
+                occurredAt: new Date(),
+                from: 'BO0@example.com',
+                to: 'ann@example.com',
+                subject: 'Re: Hello',
+                inReplyTo: 'some-id-we-never-stored@ses.example',
+              },
+            ],
+            cursor: '7:41',
+          }),
+          health: async () => 'active',
+        },
+      },
+    });
+    const seed = await seedSequence(deps.uow.repos);
+    await deps.uow.repos.projects.updateSettings(seed.projectId, { match_replies_outside_thread: true });
+    // A CRM sync made a second contact with the same address after the enrollment.
+    const twin = await deps.uow.repos.contacts.upsertByExternalId(
+      { id: `ctc_twin${Date.now()}`, projectId: seed.projectId, externalId: 'crm-bo0', firstName: 'Bo', lastName: null, email: 'bo0@example.com', phone: null, linkedinUrl: null, country: null, timezone: null, outreachConsent: false, outreachConsentAt: null, outreachConsentSource: null, attrs: {} },
+      false
+    );
+    // Updating the enrolled contact moves its row behind the twin's, so an unordered lookup by address finds the twin first.
+    await deps.uow.repos.contacts.patch(seed.projectId, seed.contactIds[0]!, { firstName: 'Bo-updated' }, false);
+    const [enrolled] = await deps.uow.repos.enrollments.insertMany([enrollmentRow(seed, seed.contactIds[0]!)]);
+    const channel = await setChannel(deps, seed.projectId, seed.senderId, { channel: 'email', address: 'ann@example.com', connectionId: 'con_smtp', config: { provider: 'smtp', imap_cursor: '7:40' } });
+
+    await pollChannel(deps, channel, new Date());
+
+    const onEnrolled = await deps.uow.repos.signals.byContact(seed.contactIds[0]!, 10);
+    expect(onEnrolled.map((x) => x.kind)).toEqual(['reply']);
+    expect(await deps.uow.repos.signals.byContact(twin.id, 10)).toEqual([]);
+    expect(enrolled).toBeDefined();
   });
 });
