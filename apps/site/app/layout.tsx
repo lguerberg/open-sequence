@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { uiBehaviour } from '@/lib/scripts';
+import { DemoDialog } from '@/components/site/demo-dialog';
+import { AnalyticsProvider } from '@/lib/analytics';
+import { motionBehaviour, motionFlag, uiBehaviour } from '@/lib/scripts';
 import {
   SHARE_ALT,
   SHARE_DESCRIPTION,
@@ -74,15 +76,19 @@ export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <script id="oseq-motion-flag" dangerouslySetInnerHTML={{ __html: motionFlag }} />
         <div
           id="oseq"
           className={`${sans.variable} ${mono.variable} min-h-dvh bg-background font-sans text-[16px] leading-normal text-foreground antialiased`}
         >
           {children}
+          <DemoDialog />
         </div>
+        <AnalyticsProvider />
         <script id="oseq-ui" dangerouslySetInnerHTML={{ __html: uiBehaviour }} />
+        <script id="oseq-motion" dangerouslySetInnerHTML={{ __html: motionBehaviour }} />
       </body>
     </html>
   );

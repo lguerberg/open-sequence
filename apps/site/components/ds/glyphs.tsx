@@ -135,3 +135,15 @@ export const TrashGlyph = (p: GlyphProps) => (
     <path d="M2.75 4.25h10.5M6.25 4.25v-1.5h3.5v1.5M4.25 4.25l.6 9h6.3l.6-9" />
   </Glyph>
 );
+
+export const PauseGlyph = (p: GlyphProps) => (
+  <Glyph {...p}>
+    <path d="M5.75 3.5v9M10.25 3.5v9" />
+  </Glyph>
+);
+
+export const PlayGlyph = (p: GlyphProps) => (
+  <Glyph {...p}>
+    <path d="M5.25 3.5v9l7-4.5z" />
+  </Glyph>
+);

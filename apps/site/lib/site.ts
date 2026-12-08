@@ -18,7 +18,7 @@ export const SITE_SUMMARY =
   'OpenSequence is an open source, self-hosted engine for outbound sequences (email, SMS, AI agent calls, call tasks and LinkedIn steps) that AI agents build and run through MCP, and your product through an API or a TypeScript SDK: the sequencing of Apollo, Outreach or lemlist without a per-seat price.';
 
 /** The share text: the headline promise and who it is for. */
-export const SHARE_TITLE = 'Let Claude Code run your outbound.';
+export const SHARE_TITLE = 'Let Claude build your sequences.';
 export const SHARE_DESCRIPTION =
   'An open source sequencer with an MCP server. Your agent writes the sequence and enrolls the leads. The engine sends from your reps\' mailboxes. No seats to pay for.';
 export const SHARE_ALT =

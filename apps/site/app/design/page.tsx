@@ -15,32 +15,40 @@ export const metadata: Metadata = {
 };
 
 const palette: Array<[token: string, hex: string, use: string]> = [
-  ['background', '#FBFAF6', 'paper, the ground'],
-  ['surface', '#F2F0E9', 'panels, the selected row'],
-  ['peri', '#E8E5DB', 'the timeline band'],
-  ['border', '#DCD8CB', 'hairlines'],
-  ['foreground', '#15191F', 'ink, list rules, text on celeste, the footer'],
-  ['ink-2', '#3E434B', 'subheads, ledes'],
-  ['muted-foreground', '#696D73', 'meta, secondary mono'],
-  ['brand', '#2B6FAE', 'deep celeste: the primary button, links, sequence steps'],
-  ['band', '#74ACDF', 'celeste, from the logo: the hero and closing bands'],
-  ['brand-soft', '#E3EDF6', 'soft fills'],
-  ['code', '#15191F', 'the code window'],
+  ['background', '#FFFFFF', 'the ground'],
+  ['surface', '#F2F5F8', 'panels, the command wells'],
+  ['surface-2', '#E6EBF1', 'hover on a panel'],
+  ['border', '#DDE4EC', 'hairlines'],
+  ['foreground', '#14202E', 'navy ink: text, list rules, the footer'],
+  ['ink-2', '#3D4A59', 'subheads, table cells'],
+  ['muted-foreground', '#66727F', 'footnotes, captions'],
+  ['brand', '#2B6FAE', 'deep celeste: the primary button, links, step numbers'],
+  ['band', '#74ACDF', 'celeste, from the logo: the closing band, tool names in the terminal'],
+  ['brand-soft', '#E4EEF7', 'the OpenSequence column in the table'],
+  ['code', '#14202E', 'the terminal and the code window'],
   ['lime', '#8EC3EE', 'the file tag on code'],
 ];
 
 const typeScale: Array<[cls: string, spec: string, sample: string]> = [
-  ['t-display', 'Schibsted Grotesk 600 · 48 to 96 · -0.05em', 'Email, SMS and call sequences.'],
-  ['t-sub', 'Schibsted Grotesk 400 · 19 to 24 · -0.02em', 'Enroll a contact; the engine sends the rest.'],
-  ['t-h2', 'Schibsted Grotesk 600 · 32 to 46 · -0.04em', 'A sequence engine you call from your code'],
-  ['t-h3', 'Schibsted Grotesk 500 · 21 · -0.025em', 'Reply detection'],
-  ['t-lead', 'Schibsted Grotesk 400 · 17 to 19', 'Each one is a single call to the REST API.'],
+  ['t-display', 'Schibsted Grotesk 600, 44 to 80, -0.05em', 'Let Claude Code run your outbound.'],
+  [
+    't-sub',
+    'Schibsted Grotesk 400, 19 to 24, -0.02em',
+    'An open source sequencer your agent drives over MCP.',
+  ],
+  ['t-h2', 'Schibsted Grotesk 600, 32 to 46, -0.04em', 'Fifteen reps, one year'],
+  ['t-h3', 'Schibsted Grotesk 500, 21, -0.025em', 'Connect your agent'],
+  [
+    't-lead',
+    'Schibsted Grotesk 400, 17 to 19',
+    'The quickstart covers the API key and the mailbox.',
+  ],
   [
     't-body',
-    'IBM Plex Mono 400 · 14 / 1.55',
-    'Every step has an idempotency key and its own Message-ID.',
+    'Schibsted Grotesk 400, 16 / 1.55',
+    'Gmail and Google Workspace work with an app password.',
   ],
-  ['t-label', 'IBM Plex Mono 500 · 12 · 0.1em · uppercase', 'If you build it yourself'],
+  ['t-label', 'IBM Plex Mono 500, 12, 0.1em, uppercase', 'Not used on the landing'],
 ];
 
 const snippet = `import { OpenSequence } from '@opensequence/sdk';
@@ -58,7 +66,7 @@ export default function DesignPage() {
       </header>
 
       <Section labelledBy="ds-color" inner="py-16">
-        <SectionHeading id="ds-color" title="Paper and ink, one celeste" />
+        <SectionHeading id="ds-color" title="White and navy, one celeste" />
         <ul className="m-0 mt-10 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {palette.map(([token, hex, use]) => (
             <Card as="li" key={token} className="flex items-center gap-4">
@@ -123,7 +131,7 @@ export default function DesignPage() {
           <div className="mt-6 max-w-xl">
             <CopyCommand
               tone="band"
-              command="Add sequences to my app: docs.opensequence.dev/llms.txt"
+              command="Set up OpenSequence from docs.opensequence.dev/llms.txt"
             />
           </div>
         </div>
@@ -151,15 +159,12 @@ export default function DesignPage() {
       </Section>
 
       <Section labelledBy="ds-cards" inner="py-16">
-        <SectionHeading
-          id="ds-cards"
-          title="Panels, the code window, tabs, accordion"
-        />
+        <SectionHeading id="ds-cards" title="Panels, the code window, tabs, accordion" />
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <Card className="flex flex-col gap-5 p-6">
             <h3 className="t-h3">A panel</h3>
             <p className="t-body">
-              A step darker than the paper, panel corners. Lists and tables stay square.
+              A step darker than the ground, panel corners. Lists and tables stay square.
             </p>
           </Card>
           <CodeWindow tag="enroll.ts" meta="@opensequence/sdk" code={snippet} lang="typescript" />

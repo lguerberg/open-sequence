@@ -18,6 +18,15 @@ const variants = {
     tab: 'rounded-control border border-border bg-surface px-3 py-2 text-[15px] tracking-[-0.01em] text-foreground lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-2 lg:py-3 lg:text-[17px] hover:bg-surface-2 lg:hover:bg-surface',
     on: 'background:var(--surface);border-color:var(--border);color:var(--brand);box-shadow:inset 2px 0 0 var(--brand)',
   },
+  /**
+   * One tab for each agent, above the box with its command: the selected tab joins the box's
+   * header. The row scrolls sideways on a phone.
+   */
+  clients: {
+    list: 'relative z-[1] -mb-px flex gap-1 overflow-x-auto px-2 sm:px-3',
+    tab: 'gap-2 rounded-t-control border border-b-0 border-transparent px-3.5 py-3 text-[15px] font-medium tracking-[-0.01em] text-muted-foreground hover:text-foreground sm:px-4',
+    on: 'background:var(--surface);border-color:var(--border);color:var(--foreground)',
+  },
 } as const;
 
 /**
@@ -28,6 +37,7 @@ export function Tabs({
   name,
   items,
   variant = 'pills',
+  legend = 'Choose an example',
   className,
   listClassName,
   panelsClassName,
@@ -35,6 +45,7 @@ export function Tabs({
   name: string;
   items: TabItem[];
   variant?: keyof typeof variants;
+  legend?: string;
   className?: string;
   listClassName?: string;
   panelsClassName?: string;
@@ -56,7 +67,7 @@ export function Tabs({
     <div data-tabs={name} className={className}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className="sr-only">Choose an example</legend>
+        <legend className="sr-only">{legend}</legend>
         {items.map((i, idx) => (
           <input
             key={i.id}

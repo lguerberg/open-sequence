@@ -1,12 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { GithubIcon, Logo } from '@/components/ds/brand';
-import { ArrowGlyph } from '@/components/ds/glyphs';
 import { links } from '@/lib/links';
 
 const nav = [
-  { href: '/#how-it-works', label: 'How it works' },
-  { href: '/#use-cases', label: 'Use cases' },
+  { href: '/#connect', label: 'Connect' },
   { href: '/#compare', label: 'Compare' },
+  { href: '/#open-source', label: 'Open source' },
   { href: links.docs, label: 'Docs' },
   { href: '/blog', label: 'Blog' },
 ];
@@ -18,14 +17,14 @@ export function SiteHeader() {
       <a href="/" aria-label="OpenSequence, home" className="shrink-0">
         <Logo />
       </a>
-      <nav
-        aria-label="Primary"
-        className="hidden h-12 items-center gap-1 lg:flex"
-      >
+      <nav aria-label="Primary" className="hidden h-12 items-center gap-1 lg:flex">
         {nav.map((n) => (
           <a
             key={n.label}
             href={n.href}
+            data-event="Nav Link Pressed"
+            data-link-name={n.label}
+            data-location="Header"
             className="rounded-control px-3 py-2 text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors hover:bg-surface-2"
           >
             {n.label}
@@ -39,15 +38,18 @@ export function SiteHeader() {
           size="sm"
           className="hidden h-12 bg-surface hover:bg-surface-2 sm:inline-flex"
         >
-          <a href={links.github}>
+          <a href={links.github} data-event="GitHub Button Pressed" data-location="Header">
             <GithubIcon className="size-4" /> GitHub
           </a>
         </Button>
         <Button asChild size="sm" className="h-11 sm:h-12">
-          <a href={links.quickstart}>
-            <span className="sm:hidden">Start</span>
-            <span className="hidden sm:inline">Get started</span>
-            <ArrowGlyph className="hidden size-4 sm:block" />
+          <a
+            href={links.demo}
+            data-demo
+            data-event="Book Demo Button Pressed"
+            data-location="Header"
+          >
+            Book a demo
           </a>
         </Button>
       </div>

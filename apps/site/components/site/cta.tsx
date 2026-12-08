@@ -1,45 +1,39 @@
 import { Button } from '@/components/ui/button';
-import { CopyCommand } from '@/components/ds/controls';
 import { links } from '@/lib/links';
 
-/** The closing band: celeste, the call to action, and the wordmark, cropped at the bottom. */
+/** The closing band: celeste, one line, and the same single action as the hero. */
 export function Cta() {
   return (
-    <section aria-labelledby="cta-title" className="overflow-hidden bg-sky">
-      <div className="wrap pt-16 sm:pt-20">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
-          <div>
-            <h2
-              id="cta-title"
-              className="text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-semibold tracking-[-0.045em]"
+    <section id="demo" aria-labelledby="cta-title" className="bg-band">
+      <div className="wrap flex flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+        <h2
+          id="cta-title"
+          data-reveal
+          className="max-w-[14ch] text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-semibold tracking-[-0.045em]"
+        >
+          Put your agent on outbound.
+        </h2>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4" data-reveal data-delay={0.12}>
+          <Button asChild variant="dark" size="lg">
+            <a
+              href={links.demo}
+              data-demo
+              data-event="Book Demo Button Pressed"
+              data-location="CTA"
             >
-              Try it on your laptop first.
-            </h2>
-            <p className="t-body mt-6 max-w-[34rem]">
-              <code>docker compose up</code> starts it with fake mail and SMS providers. Nothing is
-              sent until you connect a real mailbox.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <CopyCommand tone="band" command="npm install @opensequence/sdk" />
-            <CopyCommand tone="band" command="docker compose up" />
-            <div className="flex flex-wrap gap-3">
-              <Button asChild variant="dark" size="lg">
-                <a href={links.quickstart}>Start building</a>
-              </Button>
-              <Button asChild variant="light" size="lg">
-                <a href={links.docs}>Read the docs</a>
-              </Button>
-            </div>
-          </div>
+              Book a demo
+            </a>
+          </Button>
+          <a
+            href={links.github}
+            data-event="GitHub Button Pressed"
+            data-location="CTA"
+            className="text-[16px] underline underline-offset-4"
+          >
+            Read the code on GitHub
+          </a>
         </div>
       </div>
-      <p
-        aria-hidden="true"
-        className="mt-12 -mb-[0.2em] px-3 text-[clamp(64px,15vw,220px)] leading-[0.8] font-semibold tracking-[-0.06em] whitespace-nowrap text-foreground select-none sm:mt-16 lg:px-6"
-      >
-        open<span className="text-brand">sequence</span>
-      </p>
     </section>
   );
 }

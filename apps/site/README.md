@@ -13,25 +13,32 @@ pnpm --filter @opensequence/site build   # out/
 ## Design system
 
 Tokens and the type scale live in `app/globals.css`; the page at `/design` (noindex) shows every
-token and component in both themes. Rules:
+token and component. Rules:
 
-- **Framed ledger.** One 1120px column with hairline rails, sections on full-width rules, 64px
-  bands between them. Content sits in `Cells`, whose grid gap is the hairline.
-- **Paper and ink, one celeste.** The logo's celeste is the only colour: the two bands, links and
-  what is selected. Corners by role: `rounded-panel` for what holds product, `rounded-control` for
-  controls, pills only for steps and states, lists and tables square. Glyphs are our own
+- **Few words.** The landing is the hero, the price, three setup steps, one table, the questions and
+  a closing band. A section that needs a paragraph to explain itself does not belong on it; the
+  blog and the docs hold the long form.
+- **White and navy, one celeste.** The logo's celeste is the only colour: links, the primary button,
+  the closing band and tool names in the terminal. Corners by role: `rounded-panel` for what holds
+  product, `rounded-control` for controls, lists and tables square. Glyphs are our own
   (`components/ds/glyphs.tsx`), no icon library.
-- **Two faces, five steps.** Schibsted Grotesk with tight tracking for headings and copy; Plex Mono
-  for code and the uppercase labels. Use `.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-body`,
-  `.t-label`, `.t-code`; nothing in between.
-- **Dark first.** `.dark` and `.light` (and `:root`) define the same tokens, so a panel can force
-  either theme. Components read tokens only; never use Tailwind's `dark:` variant.
-- **Works without JavaScript.** Tabs are a radio group driven by `:has()`, the FAQ is native
-  `<details>`, the ledger animates in CSS. Two small inline scripts (`lib/scripts.ts`) handle the
-  theme toggle and copy buttons. Nothing depends on the framework runtime.
+- **Two faces.** Schibsted Grotesk with tight tracking for headings and copy; IBM Plex Mono only for
+  what is typed: commands, prompts and the terminal. Use `.t-display`, `.t-sub`, `.t-h2`, `.t-h3`,
+  `.t-lead`, `.t-body`; nothing in between.
+- **One theme.** There is no dark theme: components read the `:root` tokens.
+- **Motion that says something.** The hero figure (`components/site/sequence-figure.tsx`) plays one
+  agent session as a diagram: the list, the sequence, the enrollment, the replies. It loops, stops
+  off screen and has a pause button. Below it, headings and rows arrive once as they scroll in
+  (`data-reveal`, `data-delay`), and rules draw from the left (`data-reveal="rule"`). Moving between
+  the landing and the blog uses a view transition. Nothing else moves.
+- **Works without JavaScript.** Tabs are a radio group driven by `:has()` and the FAQ is native
+  `<details>`. Three small inline scripts (`lib/scripts.ts`) handle the copy buttons and the motion;
+  nothing depends on the framework runtime. Motion is only switched on by the `motion` class on
+  `<html>`, which is not set under `prefers-reduced-motion`; without it every element is in its
+  finished state and the hero shows the whole list of calls.
 
 Primitives: `components/ds/` (frame, marks, code card, tabs, accordion, controls, brand).
-Sections: `components/site/`, one file each. Copy: `lib/content.ts`.
+Sections: `components/site/`, one file each. The table and the questions: `lib/content.ts`.
 
 ## Previews
 
