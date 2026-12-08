@@ -13,11 +13,11 @@ export function Cta() {
               id="cta-title"
               className="text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-semibold tracking-[-0.045em]"
             >
-              Run your first sequence on your laptop, then on your own servers.
+              Try it on your laptop first.
             </h2>
             <p className="t-body mt-6 max-w-[34rem]">
-              Install the SDK, start the image and follow the quickstart. Mock providers are on in
-              development, so nothing leaves your machine until you connect a real account.
+              <code>docker compose up</code> starts it with fake mail and SMS providers. Nothing is
+              sent until you connect a real mailbox.
             </p>
           </div>
           <div className="flex flex-col gap-3">

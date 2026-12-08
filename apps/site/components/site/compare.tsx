@@ -15,7 +15,7 @@ export function Compare() {
       <SectionHeading
         id="compare-title"
         title="How OpenSequence compares"
-        lede="It is the sequencing engine on its own: no contact database, no inbox warm-up, no UI. Here is what that means next to the tools teams usually reach for."
+        lede="OpenSequence only does sequencing. It has no contact database, no warm-up and no UI."
       />
       <div className="mt-12 overflow-x-auto border-y border-foreground">
         <table className="w-full min-w-[860px] border-collapse text-left">

@@ -11,8 +11,8 @@ export function Audiences() {
     <Section id="use-cases" labelledBy="use-cases-title" inner="py-20 sm:py-28">
       <SectionHeading
         id="use-cases-title"
-        title="Every sequence your product sends, on one engine"
-        lede="Whoever writes to people one at a time, over days, across channels, runs the same loop: send, wait, follow up, hand a task to a human, stop on a reply. OpenSequence runs that loop for any team."
+        title="Who uses it"
+        lede="It is built for sales outbound. Recruiting and customer success sequences work the same way."
       />
       <ul className="m-0 mt-12 grid list-none gap-x-16 border-t border-foreground p-0 lg:grid-cols-2">
         {audiences.map((a) => (

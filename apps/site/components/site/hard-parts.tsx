@@ -15,7 +15,7 @@ export function HardParts() {
         <SectionHeading
           id="hard-parts-title"
           title="What breaks when you build sequencing yourself"
-          lede="A cron job sends the first email on day one. Double sends, missed replies, time zones and opt-outs fill the months after."
+          lede="The first email takes a day to send. These are the problems that show up after it."
         />
       </Section>
 
@@ -50,7 +50,7 @@ export function HardParts() {
 
       <Section labelledBy="problems-title" inner="py-20 sm:py-28">
         <h2 id="problems-title" className="t-h2 max-w-3xl">
-          Nine problems, and how the engine handles each
+          Nine problems the engine already handles
         </h2>
         <div
           aria-hidden="true"

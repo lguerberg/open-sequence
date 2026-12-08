@@ -14,8 +14,8 @@ export function UseCases() {
     <Section id="how-it-works" labelledBy="how-it-works-title" inner="py-20 sm:py-28">
       <SectionHeading
         id="how-it-works-title"
-        title="Every step is one call your agent can make"
-        lede="Create a sequence, enroll contacts, add steps, read replies. Your agent makes these calls through the MCP server; your backend makes the same ones through the REST API or the TypeScript SDK."
+        title="What your agent can call"
+        lede="The MCP server and the REST API expose the same calls. Below is each one in the TypeScript SDK."
       />
       <Tabs
         name="uc"

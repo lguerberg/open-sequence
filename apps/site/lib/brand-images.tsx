@@ -94,8 +94,8 @@ export function ogPng() {
     >
       <Lockup size={34} />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-        <div style={{ fontSize: 88, fontWeight: 500, letterSpacing: -4, lineHeight: 0.95 }}>
-          Build your outbound sequences with your AI agent.
+        <div style={{ fontSize: 96, fontWeight: 500, letterSpacing: -4.5, lineHeight: 0.95 }}>
+          Let Claude Code run your outbound.
         </div>
         <div
           style={{
@@ -106,7 +106,7 @@ export function ogPng() {
             maxWidth: 900,
           }}
         >
-          Claude Code, Cursor or any MCP agent builds them. OpenSequence sends them.
+          An open source sequencer with an MCP server.
         </div>
       </div>
       <div
@@ -122,7 +122,7 @@ export function ogPng() {
           letterSpacing: -0.8,
         }}
       >
-        <span>The sequencing of Apollo and lemlist, open source.</span>
+        <span>No seats to pay for.</span>
         <span style={{ fontFamily: 'monospace', fontSize: 22, letterSpacing: 0 }}>
           opensequence.dev · Apache-2.0
         </span>

@@ -14,12 +14,12 @@ export function Journey() {
     <Section id="journey" labelledBy="journey-title" inner="py-20 sm:py-28">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-16">
         <h2 id="journey-title" className="t-h2">
-          One GET returns everything that happened to a contact
+          See why a contact got each email
         </h2>
         <p className="t-lead">
-          <code className="font-mono text-[0.9em]">GET /v1/enrollments/{'{id}'}</code> returns the
-          enrollment, the contact, the sequence version, every run with the branch it took and the
-          facts it read, every message, signal and task. The docs show how to draw it.
+          <code className="font-mono text-[0.9em]">GET /v1/enrollments/{'{id}'}</code> returns every
+          step the contact went through and which branch it took. Messages and replies come in the
+          same response.
         </p>
       </div>
       <figure className="m-0 mt-12">

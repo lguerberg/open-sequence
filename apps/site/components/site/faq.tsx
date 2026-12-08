@@ -10,7 +10,6 @@ export function Faq() {
           <h2 id="faq-title" className="t-h2">
             Questions about OpenSequence
           </h2>
-          <p className="t-lead mt-4">What people ask before the quickstart.</p>
         </div>
         <div className="border-t border-foreground">
           <Accordion name="faq" items={faq} />

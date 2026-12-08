@@ -235,7 +235,7 @@ export const audiences: Audience[] = [
   },
   {
     label: 'AI agents',
-    text: 'Let an agent pick who to contact and what to say. The engine owns timing, sending, replies and stops, through MCP with a scoped key.',
+    text: 'The agent picks who to contact and writes the first line. The engine sends and stops on replies. With an enroll key, the agent cannot edit sequences.',
     steps: ['mcp', 'enroll scope', 'journey', 'analytics'],
     guide: '/blog/ai-sdr-sequencing-backend',
   },
@@ -349,7 +349,7 @@ export const compareGuides = [
 export const buildTimeline = [
   {
     when: 'Day 1',
-    text: 'A cron job and a loop send the first email. It works, and everyone moves on.',
+    text: 'A cron job and a loop send the first email.',
   },
   { when: 'Week 3', text: 'A worker restarts mid-send. Forty prospects get the same email twice.' },
   {
@@ -358,7 +358,7 @@ export const buildTimeline = [
   },
   {
     when: 'Month 6',
-    text: "Texts arrive at 11 pm in the contact's time zone. Opt-outs climb, and you are the one on call.",
+    text: "Texts arrive at 11 pm in the contact's time zone, and opt-outs go up.",
   },
 ];
 
@@ -448,7 +448,7 @@ export const faq: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Is it a newsletter or marketing email tool?',
-    a: "No. OpenSequence sends one-to-one messages from a real person's mailbox, under a daily cap, and stops when someone answers. It is built for conversations, not broadcasts. For newsletters and product email to people who signed up, use a lifecycle email platform next to it.",
+    a: "No. OpenSequence sends one-to-one messages from a real person's mailbox, under a daily cap, and stops when someone answers. For newsletters and product email to people who signed up, use a lifecycle email platform next to it.",
   },
   {
     q: 'Is this a free alternative to Outreach, Apollo or lemlist?',
@@ -468,7 +468,7 @@ export const faq: Array<{ q: string; a: string }> = [
   },
   {
     q: 'Does it send email itself?',
-    a: "Yes, through each sender's own mailbox over SMTP, and it reads replies over IMAP. Gmail, Google Workspace, Outlook and Microsoft 365 work, and so does any other SMTP provider. It sets its own Message-ID, adds List-Unsubscribe, replies in thread when asked, and never exceeds the channel's daily limit. There is no shared sending pool.",
+    a: "Yes, through each sender's own mailbox over SMTP, and it reads replies over IMAP. Gmail and Google Workspace work with an app password, and so does any provider that allows SMTP and IMAP with a password. Most Microsoft 365 mailboxes cannot connect yet, because Microsoft turned off password sign-in. It sets its own Message-ID, adds List-Unsubscribe, replies in thread when asked, and never exceeds the channel's daily limit. There is no shared sending pool.",
   },
   {
     q: 'Can an AI agent make the phone calls?',
