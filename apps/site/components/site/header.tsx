@@ -3,9 +3,9 @@ import { GithubIcon, Logo } from '@/components/ds/brand';
 import { links } from '@/lib/links';
 
 const nav = [
+  { href: '/#open-source', label: 'Open source' },
   { href: '/#connect', label: 'Connect' },
   { href: '/#compare', label: 'Compare' },
-  { href: '/#open-source', label: 'Open source' },
   { href: links.docs, label: 'Docs' },
   { href: '/blog', label: 'Blog' },
 ];

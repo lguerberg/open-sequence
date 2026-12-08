@@ -19,9 +19,9 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
+        <OpenSource />
         <Connect />
         <Compare />
-        <OpenSource />
         <Faq />
         <Cta />
       </main>
