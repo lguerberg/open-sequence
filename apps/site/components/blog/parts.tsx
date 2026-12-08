@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowGlyph } from '@/components/ds/glyphs';
 import { Mark } from '@/components/ds/marks';
 import { formatDate, type Post, type TocItem } from '@/lib/blog';
 import { cn } from '@/lib/utils';
@@ -86,7 +86,7 @@ export function PostCard({
   headingLevel?: 'h2' | 'h3';
 }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-[24px] bg-surface p-6 transition-colors hover:bg-surface-2 sm:p-8">
+    <article className="group relative flex h-full flex-col border-t border-foreground pt-6 pb-2">
       <p className="font-mono text-[13px] text-muted-foreground">
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         <span aria-hidden="true" className="mx-2 text-faint">
@@ -97,7 +97,7 @@ export function PostCard({
       <H className="mt-4 text-[clamp(24px,2.3vw,30px)] leading-[1.12] font-semibold tracking-[-0.035em]">
         <a
           href={`/blog/${post.slug}`}
-          className="after:absolute after:inset-0 after:rounded-[24px]"
+          className="after:absolute after:inset-0 group-hover:text-brand"
         >
           {post.h1}
         </a>
@@ -107,10 +107,7 @@ export function PostCard({
       </p>
       <div className="mt-auto flex items-end justify-between gap-4 pt-6">
         <Tags tags={post.tags} />
-        <ArrowRight
-          aria-hidden="true"
-          className="size-5 shrink-0 text-brand transition-transform group-hover:translate-x-1"
-        />
+        <ArrowGlyph className="size-5 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
       </div>
     </article>
   );
@@ -123,7 +120,7 @@ function TocList({ toc }: { toc: TocItem[] }) {
         <li key={t.id}>
           <a
             href={`#${t.id}`}
-            className="flex gap-2.5 rounded-lg px-2 py-1.5 text-[14.5px] leading-[1.35] tracking-[-0.01em] text-ink-2 transition-colors hover:bg-surface hover:text-foreground"
+            className="flex gap-2.5 rounded-control px-2 py-1.5 text-[14.5px] leading-[1.35] tracking-[-0.01em] text-ink-2 transition-colors hover:bg-surface hover:text-foreground"
           >
             <Mark className="mt-[5px] size-1.5" />
             <span>{t.text}</span>
@@ -154,7 +151,7 @@ export function TocAside({ toc }: { toc: TocItem[] }) {
 export function TocDisclosure({ toc }: { toc: TocItem[] }) {
   if (toc.length < 2) return null;
   return (
-    <details className="toc-disclosure mb-10 rounded-[20px] bg-surface px-4 py-3 lg:hidden">
+    <details className="toc-disclosure mb-10 border-y border-border py-3 lg:hidden">
       <summary className="flex cursor-pointer list-none items-center justify-between py-1 font-mono text-[13px] font-medium tracking-[0.08em] uppercase">
         On this page
         <span aria-hidden="true" className="toc-caret text-[18px] leading-none text-brand">

@@ -8,8 +8,8 @@ import { HardParts } from '@/components/site/hard-parts';
 import { SiteHeader } from '@/components/site/header';
 import { Hero } from '@/components/site/hero';
 import { JsonLd } from '@/components/site/json-ld';
+import { Journey } from '@/components/site/journey';
 import { UseCases } from '@/components/site/use-cases';
-import { ValueProps } from '@/components/site/value-props';
 
 /** Only the home page points its canonical at `/`: the layout's metadata is inherited by the 404 and design pages too. */
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -21,10 +21,10 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <Audiences />
         <UseCases />
-        <ValueProps />
+        <Journey />
         <HardParts />
+        <Audiences />
         <Compare />
         <Faq />
         <Cta />

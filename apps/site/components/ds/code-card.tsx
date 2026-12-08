@@ -1,6 +1,6 @@
-import { Check, Copy } from 'lucide-react';
 import { codeToHtml } from 'shiki';
 import { cn } from '@/lib/utils';
+import { CheckGlyph, CopyGlyph } from './glyphs';
 
 export type CodeLang = 'typescript' | 'json' | 'bash' | 'text';
 
@@ -41,11 +41,11 @@ export async function CodeWindow({
 }) {
   return (
     <figure
-      className={cn('m-0 flex min-w-0 flex-col rounded-[20px] bg-code text-[#ecebe6]', className)}
+      className={cn('m-0 flex min-w-0 flex-col rounded-panel bg-code text-[#ecebe6]', className)}
     >
       <figcaption className="flex items-center justify-between gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
         <span className="flex min-w-0 items-center gap-3">
-          <span className="truncate rounded-full bg-lime px-2 px-1.5 py-0.5 font-mono text-[12px] text-code">
+          <span className="truncate rounded-control bg-lime px-1.5 py-0.5 font-mono text-[12px] text-code">
             {tag}
           </span>
           {meta ? (
@@ -58,10 +58,10 @@ export async function CodeWindow({
           type="button"
           data-copy={code.trim()}
           aria-label="Copy the code"
-          className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/15 text-[#c9d0d0] transition-colors hover:bg-white/10"
+          className="grid size-8 shrink-0 place-items-center rounded-control border border-white/15 text-[#c9d0d0] transition-colors hover:bg-white/10"
         >
-          <Copy className="copy-idle size-3.5" strokeWidth={1.75} />
-          <Check className="copy-done size-3.5 text-lime" strokeWidth={2} />
+          <CopyGlyph className="copy-idle size-3.5" />
+          <CheckGlyph className="copy-done size-3.5 text-lime" strokeWidth={2} />
         </button>
       </figcaption>
       <Code code={code} lang={lang} className="flex-1 px-5 py-5 sm:px-6 sm:py-6" />

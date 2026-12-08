@@ -3,7 +3,6 @@
 export type UseCase = {
   id: string;
   label: string;
-  icon: string;
   file: string;
   meta: string;
   lang: 'typescript' | 'json' | 'text';
@@ -16,7 +15,6 @@ export const useCases: UseCase[] = [
   {
     id: 'create',
     label: 'Create a sequence',
-    icon: 'file-plus',
     file: 'create-sequence.ts',
     meta: '@opensequence/sdk',
     lang: 'typescript',
@@ -47,7 +45,6 @@ await oseq.sequences.versions.publish(sequence.id, version.id);`,
   {
     id: 'enroll',
     label: 'Enroll contacts',
-    icon: 'user-plus',
     file: 'enroll.ts',
     meta: '@opensequence/sdk',
     lang: 'typescript',
@@ -73,7 +70,6 @@ await oseq.sequences.enroll(ukIntro.id, { contacts: ['dana'], sender: 'max' });`
   {
     id: 'email',
     label: 'Add an email step',
-    icon: 'mail',
     file: 'add-email-step.ts',
     meta: '@opensequence/sdk',
     lang: 'typescript',
@@ -106,7 +102,6 @@ await oseq.sequences.versions.publish(ukIntro.id, draft.id);`,
   {
     id: 'call',
     label: 'Add a call task',
-    icon: 'phone-call',
     file: 'add-call-task.ts',
     meta: '@opensequence/sdk',
     lang: 'typescript',
@@ -131,7 +126,6 @@ const callStep = {
   {
     id: 'ai-call',
     label: 'Add an AI call',
-    icon: 'bot',
     file: 'ai-call-step.json',
     meta: 'sequence definition',
     lang: 'json',
@@ -152,7 +146,6 @@ const callStep = {
   {
     id: 'mailbox',
     label: 'Connect a mailbox',
-    icon: 'inbox',
     file: 'connect-mailbox.ts',
     meta: '@opensequence/sdk',
     lang: 'typescript',
@@ -177,7 +170,6 @@ await oseq.senders.setSmtp('max', {
   {
     id: 'webhooks',
     label: 'Get webhooks',
-    icon: 'webhook',
     file: 'webhooks.ts',
     meta: 'Standard Webhooks',
     lang: 'typescript',
@@ -204,7 +196,6 @@ app.post('/hooks/seq', express.raw({ type: '*/*' }), (req, res) => {
   {
     id: 'results',
     label: 'Track results',
-    icon: 'bar-chart',
     file: 'analytics.ts',
     meta: '@opensequence/sdk',
     lang: 'typescript',
@@ -228,7 +219,6 @@ const { nodes } = await oseq.analytics.nodes(ukIntro.id);`,
 
 /** Who runs sequences on the engine. Each card is one team's job, with the steps it usually chains. */
 export type Audience = {
-  icon: string;
   label: string;
   text: string;
   steps: string[];
@@ -238,58 +228,50 @@ export type Audience = {
 
 export const audiences: Audience[] = [
   {
-    icon: 'target',
     label: 'Sales prospecting',
     text: "Outbound from each rep's own mailbox, with call tasks and LinkedIn steps, inside the CRM your reps already use.",
     steps: ['email', 'wait 2bd', 'call task', 'linkedin', 'exit on reply'],
     guide: '/blog/add-sales-sequences-to-your-crm',
   },
   {
-    icon: 'briefcase',
+    label: 'AI agents',
+    text: 'Let an agent pick who to contact and what to say. The engine owns timing, sending, replies and stops, through MCP with a scoped key.',
+    steps: ['mcp', 'enroll scope', 'journey', 'analytics'],
+    guide: '/blog/ai-sdr-sequencing-backend',
+  },
+  {
     label: 'Recruiting',
     text: "Candidate outreach from the recruiter's inbox that stops the moment someone answers, with every event sent back to your ATS.",
     steps: ['email', 'wait 3bd', 'follow-up in thread', 'linkedin', 'exit on reply'],
     guide: '/blog/recruiting-outreach-sequences',
   },
   {
-    icon: 'life-buoy',
     label: 'Customer onboarding',
     text: 'Personal check-ins from the account owner after a signup or a kickoff, branching on what the customer did in your product.',
     steps: ['email', 'wait 2d', 'if attrs.activated', 'call task'],
     guide: '/blog/customer-success-sequences',
   },
   {
-    icon: 'repeat',
     label: 'Renewals and expansion',
     text: 'Account manager sequences ahead of a renewal date, with a call task when the email goes unanswered.',
     steps: ['email', 'wait for reply 5d', 'call task', 'sms'],
     guide: '/blog/customer-success-sequences#a-renewal-sequence-that-starts-on-time',
   },
   {
-    icon: 'handshake',
     label: 'Partnerships, investors, press',
     text: 'Founder-led outreach to partners, investors or journalists, sent one at a time from a real inbox under a daily cap.',
     steps: ['email', 'wait 4bd', 'follow-up in thread', 'exit on reply'],
   },
   {
-    icon: 'calendar',
     label: 'Event and demo follow-up',
     text: "Follow up with every booth scan, webinar attendee or demo no-show, at 09:00 in each person's own time zone.",
     steps: ['email', 'wait 1bd', 'sms', 'ai call', 'exit on meeting'],
   },
   {
-    icon: 'building',
     label: 'SaaS platforms',
     text: 'Ship sequences as a feature of your own product. One deployment holds a project per customer, each with its own keys and data.',
     steps: ['project per tenant', 'your UI', 'webhooks'],
     guide: '/blog/email-sequence-api',
-  },
-  {
-    icon: 'bot',
-    label: 'AI agents',
-    text: 'Let an agent pick who to contact and what to say. The engine owns timing, sending, replies and stops, through MCP with a scoped key.',
-    steps: ['mcp', 'enroll scope', 'journey', 'analytics'],
-    guide: '/blog/ai-sdr-sequencing-backend',
   },
 ];
 
@@ -350,6 +332,8 @@ export const comparison: Array<{ label: string; cells: [string, string, string, 
 
 /** The blog guides that go deeper on each comparison, linked from the comparison section. */
 export const compareGuides = [
+  { label: 'Build sequences with Claude Code', href: '/blog/claude-code-outbound-sequences' },
+  { label: 'Cold email MCP servers compared', href: '/blog/cold-email-mcp-server' },
   { label: 'Outreach vs Salesloft pricing', href: '/blog/outreach-vs-salesloft-cost' },
   { label: 'Apollo.io alternatives', href: '/blog/apollo-alternatives' },
   { label: 'A self-hosted lemlist alternative', href: '/blog/lemlist-alternative-self-hosted' },
@@ -359,50 +343,6 @@ export const compareGuides = [
   { label: 'What is an outreach sequence?', href: '/blog/what-is-an-outreach-sequence' },
   { label: 'Sequencing for AI SDR agents', href: '/blog/ai-sdr-sequencing-backend' },
   { label: 'Recruiting outreach sequences', href: '/blog/recruiting-outreach-sequences' },
-];
-
-/** Why own the engine, beyond the price. */
-export const valueProps = [
-  {
-    icon: 'layout',
-    label: 'Headless by design',
-    text: 'OpenSequence has no UI of its own. People run sequences from the CRM, ATS or app they already use.',
-  },
-  {
-    icon: 'database',
-    label: 'Data in your Postgres',
-    text: 'Contacts, messages and replies live in your own Postgres, in the region you choose. No vendor stores your contacts.',
-  },
-  {
-    icon: 'mail',
-    label: 'Your deliverability',
-    text: "Mail leaves each sender's own mailbox, not a shared sending pool. Another company's bad list cannot hurt your domain's reputation.",
-  },
-  {
-    icon: 'git-branch',
-    label: 'Sequences as code',
-    text: 'A sequence is versioned JSON. Diff it, review it in a pull request and test it against mock providers in CI.',
-  },
-  {
-    icon: 'bot',
-    label: 'Agent-native',
-    text: 'The MCP server ships with the engine. An agent with an enroll key can enroll contacts and read journeys, but cannot edit sequences, senders or settings.',
-  },
-  {
-    icon: 'search',
-    label: 'No black boxes',
-    text: 'The engine writes every decision to a ledger, with the branch it took and the facts it read. One GET returns the whole journey.',
-  },
-  {
-    icon: 'building',
-    label: 'Multi-tenant',
-    text: 'One deployment holds a project per customer, each with its own keys. Add sequences to your own SaaS without building the engine.',
-  },
-  {
-    icon: 'puzzle',
-    label: 'Extensible',
-    text: 'Channels, node types and providers register by name. Add WhatsApp or your own dialer without forking the engine.',
-  },
 ];
 
 /** What usually happens when a team builds sequencing itself. Illustrative, not a customer story. */
@@ -425,7 +365,6 @@ export const buildTimeline = [
 /** The hard parts, each with how the engine already handles it and the identifier it leaves behind. */
 export const hardParts = [
   {
-    icon: 'wallet',
     label: 'Per-seat pricing',
     problem:
       'Sequencing tools charge per seat, every month, and the bill grows with every person who sends.',
@@ -434,7 +373,6 @@ export const hardParts = [
     evidence: 'Apache-2.0 · unlimited seats',
   },
   {
-    icon: 'layers',
     label: 'Omnichannel complexity',
     problem:
       'Email, SMS, calls and LinkedIn each have their own APIs, limits and failure modes, and one sequence has to coordinate all of them.',
@@ -443,7 +381,6 @@ export const hardParts = [
     evidence: 'channels: email · sms · call · linkedin',
   },
   {
-    icon: 'gauge',
     label: 'Scaling',
     problem:
       'Thousands of enrollments come due at 09:00. One cron job falls behind, and two workers send the same step.',
@@ -452,7 +389,6 @@ export const hardParts = [
     evidence: 'SEQ_ROLES=worker · SEQ_QUEUE=redis',
   },
   {
-    icon: 'repeat',
     label: 'Idempotency',
     problem: 'A crash between the send and the database write must not turn into a second email.',
     handled:
@@ -460,7 +396,6 @@ export const hardParts = [
     evidence: 'Message-ID <seq.enr.01J9.intro.a1…>',
   },
   {
-    icon: 'bar-chart',
     label: 'Analytics',
     problem:
       'A reply has to count once, for the touch that earned it. Double counting inflates the reply rate of every step.',
@@ -469,7 +404,6 @@ export const hardParts = [
     evidence: 'attribution: direct · touch 1',
   },
   {
-    icon: 'shield',
     label: 'Authentication',
     problem:
       "Every sender's mailbox password and every provider key is a secret that must never leak.",
@@ -478,7 +412,6 @@ export const hardParts = [
     evidence: 'AES-256-GCM · key rotation',
   },
   {
-    icon: 'mail',
     label: 'Deliverability',
     problem:
       "Mail has to leave the sender's own mailbox, in their thread, under their limits, or it lands in spam.",
@@ -487,7 +420,6 @@ export const hardParts = [
     evidence: 'daily_limit: 60 · min_gap_seconds: 90',
   },
   {
-    icon: 'clock',
     label: 'Time zones',
     problem:
       "Send windows and quiet hours follow the contact's clock. A text or a call at 23:00 their time brings complaints and opt-outs.",
@@ -496,7 +428,6 @@ export const hardParts = [
     evidence: 'sms · call: 08:00 to 21:00 recipient-local',
   },
   {
-    icon: 'reply',
     label: 'Reply detection',
     problem:
       'A reply, a bounce or an opt-out has to find its enrollment and stop it within seconds.',

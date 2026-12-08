@@ -3,32 +3,38 @@
 /*
   OpenSequence design system.
 
-  Celeste and white: a white ground, celeste bands, navy ink. Text on celeste is navy, never white.
-  Headlines are Geist semibold, like the wordmark; the interface in Geist; everything read closely (feature
-  copy, labels, code, data) in JetBrains Mono. Content sits on rounded cards and full-width tinted
-  bands; the hero closes on a dotted celeste band. Sections are numbered like the steps of a sequence.
+  Paper and ink, one celeste. A warm paper ground, near-black ink, and the celeste of the logo's reply
+  branch as the only colour: the hero band, the closing band, links and what is selected. No second
+  hue, no tinted greys. Headlines in Schibsted Grotesk, everything read closely (copy, labels, code,
+  data) in IBM Plex Mono.
+
+  Corners carry hierarchy: panels that hold product (the code window, the product shot, the bands)
+  round a little, controls round less, pills mark a token or a step, and lists and tables stay square.
 
   One theme, deliberately: every color is set explicitly so the page renders the same on any host.
 */
 
 :root {
-  --background: #ffffff; /* white */
-  --surface: #f3f8fd; /* cards, a breath of celeste */
-  --surface-2: #e8f1fa; /* hover on cards */
-  --border: #dbe6f1;
-  --foreground: #0f1b2a; /* navy ink */
-  --ink-2: #3c4a5c;
-  --muted-foreground: #66758a;
-  --subtle-foreground: #8a97a8;
-  --faint: #b2bdcb;
-  --brand: #2b7bc0; /* deep celeste: the primary button, links, numbers */
-  --brand-soft: #e3f0fb;
-  --band: #74acdf; /* celeste: the hero band, card backs */
+  --background: #fbfaf6; /* paper */
+  --surface: #f2f0e9; /* a step darker: panels, the code section's notes */
+  --surface-2: #e8e5db; /* hover, chips */
+  --border: #dcd8cb;
+  --foreground: #15191f; /* ink */
+  --ink-2: #3e434b;
+  --muted-foreground: #696d73;
+  --subtle-foreground: #8b8e93;
+  --faint: #bab7ad;
+  --brand: #2b6fae; /* deep celeste, from the logo: links, the selected row, the primary button */
+  --brand-soft: #e3edf6;
+  --band: #74acdf; /* celeste, the logo's reply branch: the hero and closing bands */
   --band-deep: #5c99d1;
-  --sky: #a9cff0; /* light celeste: the closing band, the product frame */
-  --peri: #ddebf8; /* the tinted band, the selected tab */
-  --code: #0f1b2a;
+  --sky: #74acdf; /* the closing band is the same celeste as the hero band */
+  --peri: #e8e5db; /* the selected tab and the timeline band: paper, not a second tint */
+  --code: #15191f;
   --lime: #8ec3ee; /* the file tag on code */
+  /* Corners, by role */
+  --panel-radius: 10px;
+  --control-radius: 6px;
   --ok: #2f7d32;
   --ok-soft: #e1f2dc;
   --warn: #9a6512;
@@ -70,6 +76,8 @@
   --color-accent: var(--surface-2);
   --color-accent-foreground: var(--foreground);
   --color-input: var(--border);
+  --radius-panel: var(--panel-radius);
+  --radius-control: var(--control-radius);
   --font-display: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   --font-sans:
     var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial,
@@ -118,7 +126,7 @@
   }
 }
 
-/* Type scale. Geist semibold for headlines, Geist for the interface, mono for everything read closely. */
+/* Type scale. Schibsted Grotesk for headlines and the interface, Plex Mono for everything read closely. */
 @layer components {
   .t-display {
     font-size: clamp(48px, 6.8vw, 96px);
@@ -222,39 +230,6 @@
     transform: rotate(45deg);
   }
 
-  /* Flip cards: the problem on the front, how it is handled on the back. Hover, focus or tap flips. */
-  .flip {
-    perspective: 1600px;
-    outline: none;
-  }
-  .flip-inner {
-    position: relative;
-    height: 100%;
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transform-style: preserve-3d;
-  }
-  .flip:hover .flip-inner,
-  .flip:focus-visible .flip-inner,
-  .flip:focus .flip-inner {
-    transform: rotateY(180deg);
-  }
-  .flip:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 4px;
-    border-radius: 24px;
-  }
-  .flip-face {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: 24px;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .flip-back {
-    transform: rotateY(180deg);
-  }
-
   /* The mono link's small celeste corner. */
   .link-corner::after {
     content: '';
@@ -266,17 +241,10 @@
     background: var(--brand);
     clip-path: polygon(0 0, 100% 0, 100% 100%);
   }
-
-  /* The dotted field on the celeste bands: a sequence of steps, laid out as a grid. */
-  .dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1.2px, transparent 1.4px);
-    background-size: 22px 22px;
-    background-position: 11px 11px;
-  }
 }
 
 /*
-  The blog article. Geist at 18px for reading, a 68ch column, semibold h2s like the landing's section
+  The blog article. The sans at 18px for reading, a 68ch column, semibold h2s like the landing's section
   heads (a step smaller), sans h3s, and the landing's dark code card. Tables scroll in their own box.
 */
 @layer components {
@@ -392,13 +360,13 @@
   .prose-blog img {
     max-width: 100%;
     height: auto;
-    border-radius: 16px;
+    border-radius: var(--panel-radius);
   }
   .prose-blog :not(pre) > code {
     font-family: var(--font-mono-face), ui-monospace, monospace;
     font-size: 0.84em;
     padding: 0.12em 0.38em;
-    border-radius: 6px;
+    border-radius: 3px;
     background: var(--surface-2);
     color: var(--foreground);
     overflow-wrap: anywhere;
@@ -412,7 +380,6 @@
   .prose-blog .table-wrap {
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 16px;
     -webkit-overflow-scrolling: touch;
   }
   .prose-blog table {
@@ -446,7 +413,7 @@
   /* Code: the landing's dark card, the lime language tag and the copy button. */
   .prose-blog .code-block {
     margin-inline: 0;
-    border-radius: 20px;
+    border-radius: var(--panel-radius);
     background: var(--code);
     color: #ecebe6;
     overflow: hidden;
@@ -469,7 +436,7 @@
   }
   .prose-blog .code-copy {
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
+    border-radius: var(--control-radius);
     background: transparent;
     color: #c9d0d0;
     padding: 3px 10px;
@@ -531,27 +498,6 @@ html body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .flip:hover .flip-inner,
-  .flip:focus .flip-inner,
-  .flip:focus-visible .flip-inner {
-    transform: none;
-  }
-  .flip-back {
-    transform: none;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .flip-front {
-    transition: opacity 0.2s;
-  }
-  .flip:hover .flip-back,
-  .flip:focus .flip-back {
-    opacity: 1;
-  }
-  .flip:hover .flip-front,
-  .flip:focus .flip-front {
-    opacity: 0;
   }
   *,
   *::before,

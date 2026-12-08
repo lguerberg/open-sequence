@@ -21,6 +21,10 @@ export const metadata: Metadata = {
   creator: 'OpenSequence',
   publisher: 'OpenSequence',
   keywords: [
+    'AI agent outbound sequences',
+    'Claude Code cold email',
+    'cold email MCP server',
+    'open source Apollo alternative',
     'open source sequences',
     'sequence engine',
     'sequence API',

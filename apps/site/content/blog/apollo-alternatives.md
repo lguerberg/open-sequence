@@ -3,7 +3,7 @@ title: "Apollo.io alternatives for sequences (October 2026)"
 h1: "Apollo.io alternatives for teams that mostly use it to send sequences"
 description: "Apollo.io alternatives for sequencing: OpenSequence, Outreach, Salesloft, HubSpot, lemlist, Instantly and Reply.io, with prices checked in October 2026."
 date: 2026-10-14
-updated: 2026-10-20
+updated: 2026-12-07
 author: Leo Guerberg
 tags: [apollo, alternatives, sales-engagement, open-source]
 keyword: "Apollo.io alternatives"
@@ -49,6 +49,8 @@ OpenSequence is an open source sequencing engine, licensed Apache-2.0, that you 
 It fits a team with an engineer and a CRM or internal tool where reps already work. There is no per-seat price. You pay for the container and the database.
 
 It differs from Apollo in what it leaves out. It has no contact database, no warmup and no user interface, so your CRM or an internal tool is the UI. Email works through any mailbox that allows SMTP and IMAP with a password, Gmail and Google Workspace included. Microsoft 365 has turned password sign-in off for both, so a Microsoft 365 team cannot use it yet. It is pre-1.0. The SDK is on npm as `@opensequence/sdk`, and the MCP server ships with the repository. We are still verifying the Allo and Attio adapters against real accounts. Each sender gets a default cap of 30 emails per day and 60 seconds between sends, and you can change both per channel ([senders and limits](https://docs.opensequence.dev/docs/concepts/sender)).
+
+**With an AI agent.** OpenSequence ships an MCP server, so Claude Code, Cursor or Claude Desktop can write the sequence, validate and publish it, enroll the contacts your data tool found, and read which step earned the replies. The engine keeps the exact parts: send windows, daily caps, threading and exits on reply. Our [Claude Code guide](/blog/claude-code-outbound-sequences) shows the whole loop, and [cold email MCP servers compared](/blog/cold-email-mcp-server) covers the vendors that sell the same access on top of a seat.
 
 ### Outreach or Salesloft
 

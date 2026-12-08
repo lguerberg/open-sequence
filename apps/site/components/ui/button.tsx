@@ -4,7 +4,7 @@ import { Slot } from 'radix-ui';
 import { cn } from '@/lib/utils';
 
 /**
- * shadcn's Button, restyled for the system: pills, medium weight. `primary` is deep celeste;
+ * shadcn's Button, restyled for the system: control corners, medium weight. `primary` is deep celeste;
  * `light` and `soft` sit on the celeste band; `link` is the mono underline with a celeste corner.
  */
 const buttonVariants = cva(
@@ -12,18 +12,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-white hover:bg-[#23689f]',
+        primary: 'bg-brand text-white hover:bg-[#245d93]',
         light: 'bg-white text-foreground hover:bg-surface',
-        soft: 'bg-brand-soft text-foreground hover:bg-[#d3e7f8]',
+        soft: 'bg-brand-soft text-foreground hover:bg-[#d3e2f0]',
         dark: 'bg-foreground text-surface hover:bg-code',
         ghost: 'bg-surface/70 text-foreground hover:bg-surface',
         link: 'link-corner rounded-none font-mono font-normal tracking-normal text-foreground underline decoration-1 underline-offset-[5px] hover:text-brand',
       },
       size: {
-        sm: 'h-10 rounded-full px-4 text-[15px]',
-        md: 'h-12 rounded-full px-5 text-[16px]',
-        lg: 'h-14 rounded-full px-7 text-[16px]',
-        icon: 'size-10 rounded-full',
+        sm: 'h-10 rounded-control px-4 text-[15px]',
+        md: 'h-12 rounded-control px-5 text-[16px]',
+        lg: 'h-14 rounded-control px-7 text-[16px]',
+        icon: 'size-10 rounded-control',
         inline: 'h-auto px-0 text-[15px]',
       },
     },

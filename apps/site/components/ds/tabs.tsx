@@ -6,7 +6,7 @@ const variants = {
   /** Quiet pills, for small switches inside a card. */
   pills: {
     list: 'flex gap-1.5 overflow-x-auto',
-    tab: 'rounded-xl px-3.5 py-2 text-[15px] text-muted-foreground hover:text-foreground',
+    tab: 'rounded-control px-3.5 py-2 text-[15px] text-muted-foreground hover:text-foreground',
     on: 'background:var(--surface);color:var(--foreground)',
   },
   /**
@@ -15,8 +15,8 @@ const variants = {
    */
   side: {
     list: 'flex gap-1.5 overflow-x-auto lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-border',
-    tab: 'rounded-full border border-border bg-surface px-3 py-2 text-[15px] tracking-[-0.01em] text-foreground lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-2 lg:py-3 lg:text-[17px] hover:bg-surface-2 lg:hover:bg-surface',
-    on: 'background:var(--peri);border-color:var(--peri)',
+    tab: 'rounded-control border border-border bg-surface px-3 py-2 text-[15px] tracking-[-0.01em] text-foreground lg:rounded-none lg:border-0 lg:border-b lg:bg-transparent lg:px-2 lg:py-3 lg:text-[17px] hover:bg-surface-2 lg:hover:bg-surface',
+    on: 'background:var(--surface);border-color:var(--border);color:var(--brand);box-shadow:inset 2px 0 0 var(--brand)',
   },
 } as const;
 

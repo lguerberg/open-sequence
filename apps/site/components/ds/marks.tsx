@@ -1,4 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /** The bullet: a small celeste dot. Marks a list item. */
@@ -11,31 +10,19 @@ export function Mark({ className }: { className?: string }) {
   );
 }
 
-/**
- * The uppercase mono label. With `n`, it is numbered like a step of a sequence: "01 ─── USE CASES".
- * Without, it leads with the dot.
- */
+/** The uppercase mono label, led by the dot. For a group that has no heading of its own. */
 export function Label({
   className,
   children,
   as: As = 'p',
-  n,
 }: {
   className?: string;
   children: React.ReactNode;
   as?: 'p' | 'span' | 'h3' | 'dt';
-  n?: string;
 }) {
   return (
     <As className={cn('t-label inline-flex items-center gap-3 text-foreground', className)}>
-      {n ? (
-        <>
-          <span className="text-brand">{n}</span>
-          <span aria-hidden="true" className="h-px w-7 bg-faint" />
-        </>
-      ) : (
-        <Mark />
-      )}
+      <Mark />
       {children}
     </As>
   );
@@ -87,38 +74,12 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex h-6 min-w-14 items-center justify-center rounded-md border px-1.5 font-mono text-[10px] font-semibold tracking-[0.06em] uppercase',
+        'inline-flex h-6 min-w-14 items-center justify-center rounded-control border px-1.5 font-mono text-[10px] font-semibold tracking-[0.06em] uppercase',
         badgeTones[tone],
         className
       )}
     >
       {children}
-    </span>
-  );
-}
-
-/** An ink disc holding one icon in white: the feature-card glyph. */
-export function IconTile({
-  icon: Icon,
-  size = 'md',
-  className,
-}: {
-  icon: LucideIcon;
-  size?: 'sm' | 'md' | 'lg';
-  className?: string;
-}) {
-  const box = size === 'sm' ? 'size-9' : size === 'lg' ? 'size-16' : 'size-12';
-  const glyph = size === 'sm' ? 'size-4' : size === 'lg' ? 'size-7' : 'size-[22px]';
-  return (
-    <span
-      className={cn(
-        'grid shrink-0 place-items-center rounded-full bg-foreground text-surface',
-        box,
-        className
-      )}
-      aria-hidden="true"
-    >
-      <Icon className={glyph} strokeWidth={1.75} />
     </span>
   );
 }

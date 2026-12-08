@@ -1,16 +1,12 @@
-import { Check, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { Section, SectionHeading } from '@/components/ds/frame';
-import { IconTile, Label, Mark } from '@/components/ds/marks';
+import { Label, Mark } from '@/components/ds/marks';
 import { buildTimeline, hardParts } from '@/lib/content';
-import { icons } from '@/lib/icons';
 import { links } from '@/lib/links';
 import { cn } from '@/lib/utils';
 
 /**
- * The argument against building it yourself, in three bands: the claim; a tinted band with what
- * usually happens; then one card per hard part. The front of a card is the problem; hover, focus or
- * tap flips it to how OpenSequence handles it. Pure CSS: works without JavaScript and with keyboard.
+ * The argument against building it yourself: the claim, a band with what usually happens, then the
+ * nine hard parts as a plain list, each with how the engine handles it and the identifier it leaves.
  */
 export function HardParts() {
   return (
@@ -18,13 +14,8 @@ export function HardParts() {
       <Section id="hard-parts" labelledBy="hard-parts-title" inner="py-16 sm:py-20">
         <SectionHeading
           id="hard-parts-title"
-          title={
-            <>
-              You can vibe-code a sequence.{' '}
-              <span className="text-muted-foreground">Not a sequence engine.</span>
-            </>
-          }
-          lede="The first version takes a weekend. The next two years go to edge cases, and you find each one in production."
+          title="What breaks when you build sequencing yourself"
+          lede="A cron job sends the first email on day one. Double sends, missed replies, time zones and opt-outs fill the months after."
         />
       </Section>
 
@@ -48,7 +39,7 @@ export function HardParts() {
         </div>
         <a
           href={links.architecture}
-          className="absolute right-0 bottom-0 hidden rounded-tl-[24px] bg-background py-4 pr-8 pl-8 font-mono text-[15px] text-foreground sm:block lg:pr-[max(32px,calc((100vw-1216px)/2))]"
+          className="absolute right-0 bottom-0 hidden bg-background py-4 pr-8 pl-8 font-mono text-[15px] text-foreground sm:block lg:pr-[max(32px,calc((100vw-1216px)/2))]"
         >
           See how it is built in the{' '}
           <span className="link-corner underline decoration-1 underline-offset-[5px]">
@@ -58,63 +49,41 @@ export function HardParts() {
       </section>
 
       <Section labelledBy="problems-title" inner="py-20 sm:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <Label n="04">Nine problems</Label>
-            <h2 id="problems-title" className="t-h2 mt-7">
-              What you would have to solve
-            </h2>
-          </div>
-          <span className="inline-flex items-center gap-2 font-mono text-[13px] text-muted-foreground">
-            <RefreshCw className="size-3.5" strokeWidth={1.75} aria-hidden="true" /> Hover or tap a
-            card to see how OpenSequence solves it
-          </span>
+        <h2 id="problems-title" className="t-h2 max-w-3xl">
+          Nine problems, and how the engine handles each
+        </h2>
+        <div
+          aria-hidden="true"
+          className="mt-12 hidden grid-cols-[200px_minmax(0,1fr)_minmax(0,1fr)] gap-8 border-b border-foreground pb-3 font-mono text-[12px] tracking-[0.08em] text-muted-foreground uppercase lg:grid"
+        >
+          <span>Problem</span>
+          <span>What goes wrong</span>
+          <span>How OpenSequence handles it</span>
         </div>
-        <ul className="m-0 mt-12 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <ul className="m-0 mt-12 list-none p-0 lg:mt-0">
           {hardParts.map((h) => (
             <li
               key={h.label}
-              tabIndex={0}
-              className="flip h-[268px] cursor-pointer"
-              aria-label={`${h.label}. ${h.problem} How OpenSequence handles it: ${h.handled}`}
+              className="grid gap-3 border-b border-border py-6 lg:grid-cols-[200px_minmax(0,1fr)_minmax(0,1fr)] lg:gap-8"
             >
-              <div className="flip-inner">
-                <div
-                  className="flip-face flip-front flex flex-col gap-5 bg-surface p-6"
-                  aria-hidden="true"
-                >
-                  <div className="flex items-center gap-4">
-                    <IconTile icon={icons[h.icon]!} />
-                    <h3 className="t-h3">{h.label}</h3>
-                  </div>
-                  <p className="t-body">{h.problem}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.08em] text-muted-foreground uppercase">
-                    <RefreshCw className="size-3.5" strokeWidth={1.75} /> How we solve it
-                  </span>
-                </div>
-                <div
-                  className="flip-face flip-back dots flex flex-col gap-5 bg-band p-6 text-foreground"
-                  aria-hidden="true"
-                >
-                  <span className="t-label inline-flex items-center gap-2.5 text-foreground">
-                    <span className="grid size-[18px] place-items-center rounded-full bg-foreground text-band">
-                      <Check className="size-3" strokeWidth={3} />
-                    </span>
-                    Handled by OpenSequence
-                  </span>
-                  <p className="font-mono text-[15px] leading-[1.35]">{h.handled}</p>
-                  <code className="mt-auto self-start rounded-full bg-white/60 px-3 py-1 font-mono text-[12px] text-foreground">
-                    {h.evidence}
-                  </code>
-                </div>
+              <h3 className="t-h3">{h.label}</h3>
+              <p className="t-body text-ink-2">{h.problem}</p>
+              <div>
+                <p className="t-body">{h.handled}</p>
+                <code className="mt-3 inline-block rounded-control bg-surface-2 px-2 py-0.5 font-mono text-[12px] text-foreground">
+                  {h.evidence}
+                </code>
               </div>
             </li>
           ))}
         </ul>
         <div className="mt-10 sm:hidden">
-          <Button asChild variant="link" size="inline">
-            <a href={links.architecture}>Read the architecture document</a>
-          </Button>
+          <a
+            href={links.architecture}
+            className="link-corner font-mono text-[15px] underline decoration-1 underline-offset-[5px]"
+          >
+            Read the architecture document
+          </a>
         </div>
       </Section>
     </>

@@ -1,7 +1,7 @@
 # opensequence.dev
 
-The landing page and its design system. Next.js (app router), Tailwind v4, shadcn/ui, Albert Sans
-and IBM Plex Mono (self-hosted by `next/font`), code highlighted at build time with shiki. Static
+The landing page and its design system. Next.js (app router), Tailwind v4, shadcn/ui, Schibsted
+Grotesk and IBM Plex Mono (self-hosted by `next/font`), code highlighted at build time with shiki. Static
 export: `next build` writes `out/`. The docs are a separate deployment at `docs.opensequence.dev`
 (`packages/docs`); every outbound link goes through `lib/links.ts`.
 
@@ -17,9 +17,11 @@ token and component in both themes. Rules:
 
 - **Framed ledger.** One 1120px column with hairline rails, sections on full-width rules, 64px
   bands between them. Content sits in `Cells`, whose grid gap is the hairline.
-- **Monochrome, one state colour.** The primary button is ink on paper (paper on ink in dark).
-  Azure (`brand`) marks only what was sent, what is live and what is selected.
-- **Two faces, five steps.** Albert Sans 400 with tight tracking for headings and copy; Plex Mono
+- **Paper and ink, one celeste.** The logo's celeste is the only colour: the two bands, links and
+  what is selected. Corners by role: `rounded-panel` for what holds product, `rounded-control` for
+  controls, pills only for steps and states, lists and tables square. Glyphs are our own
+  (`components/ds/glyphs.tsx`), no icon library.
+- **Two faces, five steps.** Schibsted Grotesk with tight tracking for headings and copy; Plex Mono
   for code and the uppercase labels. Use `.t-display`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-body`,
   `.t-label`, `.t-code`; nothing in between.
 - **Dark first.** `.dark` and `.light` (and `:root`) define the same tokens, so a panel can force

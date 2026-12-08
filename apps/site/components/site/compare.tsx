@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react';
 import { Section, SectionHeading } from '@/components/ds/frame';
+import { ArrowGlyph } from '@/components/ds/glyphs';
 import { Label } from '@/components/ds/marks';
 import { compareGuides, comparison, comparisonColumns, comparisonExamples } from '@/lib/content';
 import { cn } from '@/lib/utils';
@@ -14,12 +14,10 @@ export function Compare() {
     <Section id="compare" labelledBy="compare-title" inner="py-20 sm:py-28">
       <SectionHeading
         id="compare-title"
-        n="05"
-        label="Compare"
         title="How OpenSequence compares"
         lede="It is the sequencing engine on its own: no contact database, no inbox warm-up, no UI. Here is what that means next to the tools teams usually reach for."
       />
-      <div className="mt-12 overflow-x-auto rounded-[24px] border border-border">
+      <div className="mt-12 overflow-x-auto border-y border-foreground">
         <table className="w-full min-w-[860px] border-collapse text-left">
           <caption className="sr-only">
             OpenSequence compared with seat-based sequencers, lifecycle email platforms, workflow
@@ -68,14 +66,14 @@ export function Compare() {
       </div>
       <div className="mt-12">
         <Label>Go deeper</Label>
-        <ul className="m-0 mt-6 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="m-0 mt-6 grid list-none gap-x-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {compareGuides.map((g) => (
-            <li key={g.href}>
+            <li key={g.href} className="border-b border-border">
               <a
                 href={g.href}
-                className="flex items-center justify-between gap-6 rounded-2xl bg-surface px-5 py-4 font-mono text-[14px] text-foreground transition-colors hover:bg-peri"
+                className="flex items-center justify-between gap-6 py-3.5 font-mono text-[14px] text-foreground transition-colors hover:text-brand"
               >
-                {g.label} <ArrowRight className="size-4 shrink-0" />
+                {g.label} <ArrowGlyph className="shrink-0" />
               </a>
             </li>
           ))}

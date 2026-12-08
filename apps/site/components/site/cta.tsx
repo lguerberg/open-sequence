@@ -1,24 +1,19 @@
 import { Button } from '@/components/ui/button';
 import { CopyCommand } from '@/components/ds/controls';
-import { Label } from '@/components/ds/marks';
 import { links } from '@/lib/links';
 
-/**
- * The closing band: light celeste, the call to action, and the wordmark in serif, cropped at the
- * bottom. `n` is the step number on the landing; pages outside the numbered landing pass none.
- */
-export function Cta({ n = '07' }: { n?: string | null } = {}) {
+/** The closing band: celeste, the call to action, and the wordmark, cropped at the bottom. */
+export function Cta() {
   return (
-    <section aria-labelledby="cta-title" className="dots overflow-hidden bg-sky">
+    <section aria-labelledby="cta-title" className="overflow-hidden bg-sky">
       <div className="wrap pt-16 sm:pt-20">
-        <Label n={n ?? undefined}>Get started</Label>
-        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
           <div>
             <h2
               id="cta-title"
               className="text-[clamp(36px,4.4vw,60px)] leading-[1.02] font-semibold tracking-[-0.045em]"
             >
-              Own the engine behind every sequence you send.
+              Run your first sequence on your laptop, then on your own servers.
             </h2>
             <p className="t-body mt-6 max-w-[34rem]">
               Install the SDK, start the image and follow the quickstart. Mock providers are on in

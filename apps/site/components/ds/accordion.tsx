@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react';
+import { PlusGlyph } from './glyphs';
 import { cn } from '@/lib/utils';
 import { Mark } from './marks';
 
@@ -24,10 +24,7 @@ export function Accordion({
           <summary className="flex items-center gap-4 py-5 text-[19px] leading-[1.2] tracking-[-0.02em] text-foreground transition-colors hover:text-brand">
             <Mark />
             <span className="flex-1">{it.q}</span>
-            <Plus
-              className="faq-caret size-5 shrink-0 text-muted-foreground transition-transform"
-              aria-hidden="true"
-            />
+            <PlusGlyph className="faq-caret size-5 shrink-0 text-muted-foreground transition-transform" />
           </summary>
           <div className="t-body pb-6 pl-[26px] text-ink-2">{it.a}</div>
         </details>

@@ -3,7 +3,7 @@ title: "lemlist alternative for self-hosted cold email sequences"
 h1: "A self-hosted lemlist alternative, and the teams that should stay on lemlist"
 description: "lemlist's Email plan is $55 a month flat and Multichannel is $87 per user. When sequences from your own mailboxes and Postgres beat it, and when they do not."
 date: 2026-10-14
-updated: 2026-10-20
+updated: 2026-12-07
 author: Leo Guerberg
 tags: [lemlist, cold-email, self-hosting, pricing]
 keyword: "lemlist alternative"
@@ -12,6 +12,8 @@ keyword: "lemlist alternative"
 A self-hosted lemlist alternative runs the sequencing engine on your own servers. Emails go out from each rep's own mailbox, texts and calls go through Allo, anything else becomes a task a rep does by hand, and every send, reply and bounce becomes a row in a Postgres database you own. We make one, OpenSequence, which is open source under Apache-2.0, so read this page with that in mind.
 
 As of October 2026, lemlist's Email plan costs $55 a month, billed yearly, for unlimited users and 50,000 emails. That is about what hosting your own engine costs. Self-hosting saves money only against lemlist's Multichannel plan, which costs $87 per user per month billed yearly. So the reason to leave lemlist is rarely the email bill. It is where the data lives, who sets the limits, and whether sequencing should run inside your own CRM or product.
+
+There is a second reason in 2026: who builds the sequences. With an MCP server, Claude Code or Cursor can write a sequence, enroll a list and read the replies. lemlist's subscription is priced for people working in its interface. OpenSequence has no interface of its own, so the agent, your CRM or your product is where sequences get built. Our [Claude Code guide](/blog/claude-code-outbound-sequences) shows that setup end to end.
 
 ## What lemlist does well
 

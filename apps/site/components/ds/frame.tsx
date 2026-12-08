@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils';
-import { Label } from './marks';
 
 const tones = {
   ground: 'bg-background',
@@ -37,19 +36,15 @@ export function Section({
   );
 }
 
-/** The section opener: a mono label, a light headline, an optional lede and action. Left aligned. */
+/** The section opener: the headline, an optional lede and action. Left aligned. */
 export function SectionHeading({
   id,
-  n,
-  label,
   title,
   lede,
   action,
   className,
 }: {
   id?: string;
-  n?: string;
-  label?: React.ReactNode;
   title: React.ReactNode;
   lede?: React.ReactNode;
   action?: React.ReactNode;
@@ -60,8 +55,7 @@ export function SectionHeading({
       className={cn('flex flex-col gap-6 md:flex-row md:items-end md:justify-between', className)}
     >
       <div className="max-w-3xl">
-        {label ? <Label n={n}>{label}</Label> : null}
-        <h2 id={id} className={cn('t-h2', label && 'mt-7')}>
+        <h2 id={id} className="t-h2">
           {title}
         </h2>
         {lede ? <p className="t-lead mt-4 max-w-2xl">{lede}</p> : null}
@@ -71,7 +65,7 @@ export function SectionHeading({
   );
 }
 
-/** A rounded card on the ground. */
+/** A panel on the ground: a step darker than the paper, slightly rounded. */
 export function Card({
   className,
   children,
@@ -81,5 +75,5 @@ export function Card({
   children: React.ReactNode;
   as?: 'div' | 'article' | 'li';
 }) {
-  return <As className={cn('rounded-[24px] bg-surface p-4', className)}>{children}</As>;
+  return <As className={cn('rounded-panel bg-surface p-4', className)}>{children}</As>;
 }

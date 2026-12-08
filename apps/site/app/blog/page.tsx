@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { BlogJsonLd } from '@/components/blog/json-ld';
 import { PostCard } from '@/components/blog/parts';
-import { Label } from '@/components/ds/marks';
 import { Cta } from '@/components/site/cta';
 import { SiteFooter } from '@/components/site/footer';
 import { SiteHeader } from '@/components/site/header';
@@ -43,8 +42,7 @@ export default async function BlogIndex() {
       <SiteHeader />
       <main>
         <section aria-labelledby="blog-title" className="wrap pt-8 pb-14 sm:pt-14 sm:pb-20">
-          <Label>Blog</Label>
-          <h1 id="blog-title" className="t-display mt-8 max-w-[13ch]">
+          <h1 id="blog-title" className="t-display max-w-[13ch]">
             Notes on owning your sequencing.
           </h1>
           <p className="t-sub mt-6 max-w-[40rem]">
@@ -63,7 +61,7 @@ export default async function BlogIndex() {
         </section>
         <section aria-label="Posts" className="wrap pb-20 sm:pb-28">
           {posts.length ? (
-            <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
+            <ul className="m-0 grid list-none gap-x-12 gap-y-10 p-0 md:grid-cols-2">
               {posts.map((p) => (
                 <li key={p.slug}>
                   <PostCard post={p} />
@@ -74,7 +72,7 @@ export default async function BlogIndex() {
             <p className="t-lead">The first posts are on their way.</p>
           )}
         </section>
-        <Cta n={null} />
+        <Cta />
       </main>
       <SiteFooter />
     </>

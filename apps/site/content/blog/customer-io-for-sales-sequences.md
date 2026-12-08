@@ -1,9 +1,9 @@
 ---
-title: "Customer.io for sales outreach: where it works and breaks"
+title: "Can you use Customer.io for cold email or sales outreach?"
 h1: "When Customer.io works for sales outreach, when it breaks, and how to split the job"
-description: "Customer.io handles lifecycle email to people who signed up. Its policy bans cold lists, and it cannot send from a rep's own mailbox or stop on a reply."
+description: "Not for cold email: its policy bans purchased and scraped lists, and it cannot send from a rep's mailbox or stop on a reply. What to use instead."
 date: 2026-10-14
-updated: 2026-10-20
+updated: 2026-12-07
 author: Leo Guerberg
 tags: [customer-io, sales-engagement, product-led-growth]
 keyword: "Customer.io for sales outreach"

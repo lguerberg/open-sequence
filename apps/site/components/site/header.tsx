@@ -1,17 +1,17 @@
-import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GithubIcon, Logo } from '@/components/ds/brand';
+import { ArrowGlyph } from '@/components/ds/glyphs';
 import { links } from '@/lib/links';
 
 const nav = [
-  { href: '/#use-cases', label: 'Use cases' },
   { href: '/#how-it-works', label: 'How it works' },
+  { href: '/#use-cases', label: 'Use cases' },
   { href: '/#compare', label: 'Compare' },
   { href: links.docs, label: 'Docs' },
   { href: '/blog', label: 'Blog' },
 ];
 
-/** Logo, the links in one light pill, then GitHub and the blue call to action. */
+/** Logo, the links, then GitHub and the blue call to action. */
 export function SiteHeader() {
   return (
     <header id="top" className="wrap flex h-24 items-center justify-between gap-3 sm:h-28 sm:gap-6">
@@ -20,13 +20,13 @@ export function SiteHeader() {
       </a>
       <nav
         aria-label="Primary"
-        className="hidden h-12 items-center gap-1 rounded-full bg-surface px-1.5 lg:flex"
+        className="hidden h-12 items-center gap-1 lg:flex"
       >
         {nav.map((n) => (
           <a
             key={n.label}
             href={n.href}
-            className="rounded-full px-4 py-2 text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors hover:bg-surface-2"
+            className="rounded-control px-3 py-2 text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors hover:bg-surface-2"
           >
             {n.label}
           </a>
@@ -47,7 +47,7 @@ export function SiteHeader() {
           <a href={links.quickstart}>
             <span className="sm:hidden">Start</span>
             <span className="hidden sm:inline">Get started</span>
-            <ArrowRight className="hidden size-4 sm:block" />
+            <ArrowGlyph className="hidden size-4 sm:block" />
           </a>
         </Button>
       </div>

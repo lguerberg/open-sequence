@@ -100,7 +100,7 @@ export default async function PostPage({ params }: Props) {
               <h2 id="related-title" className="t-h2">
                 Related posts
               </h2>
-              <ul className="m-0 mt-10 grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
+              <ul className="m-0 mt-10 grid list-none gap-x-10 gap-y-8 p-0 md:grid-cols-2 lg:grid-cols-3">
                 {related.map((p) => (
                   <li key={p.slug}>
                     <PostCard post={p} headingLevel="h3" />
@@ -110,7 +110,7 @@ export default async function PostPage({ params }: Props) {
             </div>
           </section>
         ) : null}
-        <Cta n={null} />
+        <Cta />
       </main>
       <SiteFooter />
     </>

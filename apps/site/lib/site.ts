@@ -4,22 +4,22 @@ export const SITE_URL = 'https://www.opensequence.dev';
 export const SITE_NAME = 'OpenSequence';
 
 /**
- * The home page <title>, at most 60 characters. Leads with the head terms people search for
- * ("open source sequence", "sequence engine", "sequence API"), not with one team's job title.
+ * The home page <title>, at most 60 characters: the brand, then the positioning (outbound sequences
+ * your AI agent builds and runs, on an open source engine instead of a per-seat sequencer).
  */
-export const SITE_TITLE = 'OpenSequence: the open source sequence engine and API';
+export const SITE_TITLE = 'OpenSequence: open source outbound sequences for AI agents';
 
 /** Under 160 characters, so search results show it whole. */
 export const SITE_DESCRIPTION =
-  'Open source, self-hosted API for multi-step email, SMS, call and LinkedIn sequences in your product: sales, recruiting, onboarding, renewals and AI agents.';
+  'Let Claude Code, Cursor or any MCP agent build and run your email, SMS and call sequences. Open source and self-hosted, with no per-seat price like Apollo.';
 
 /** One sentence that says what the product is, reused by the footer, llms.txt and structured data. */
 export const SITE_SUMMARY =
-  'OpenSequence is an open source, self-hosted engine that runs multi-step outreach sequences (email, SMS, AI agent calls, call tasks and LinkedIn steps) from inside your own product, through an API, a TypeScript SDK or MCP.';
+  'OpenSequence is an open source, self-hosted engine for outbound sequences (email, SMS, AI agent calls, call tasks and LinkedIn steps) that AI agents build and run through MCP, and your product through an API or a TypeScript SDK: the sequencing of Apollo, Outreach or lemlist without a per-seat price.';
 
 /** The share text: the headline promise and who it is for. */
-export const SHARE_TITLE = 'Open source sequences, as code.';
+export const SHARE_TITLE = 'Build your outbound sequences with your AI agent.';
 export const SHARE_DESCRIPTION =
-  'One engine for every sequence your product sends: sales, recruiting, onboarding and renewals. Self-hosted, API-first, Apache-2.0, no per-seat price.';
+  'Claude Code, Cursor or any MCP agent builds the sequences; OpenSequence sends every email, text and call from your reps\' own accounts. Open source, no per-seat price.';
 export const SHARE_ALT =
-  'OpenSequence: open source sequences, as code. The self-hosted engine for multi-step outreach.';
+  'OpenSequence: build your outbound sequences with your AI agent. The open source engine instead of a per-seat sequencer.';
