@@ -1135,16 +1135,17 @@ The **one-active-per-contact unique index** is the real guard. If any selected c
 select e.id
 from (select distinct sender_id
       from seq.enrollments
-      where status = 'active' and next_run_at <= now()) u
+      where status in ('active', 'waiting_limit') and next_run_at <= now()) u
 cross join lateral (
   select id
   from seq.enrollments e
   where e.sender_id = u.sender_id
-    and e.status = 'active' and e.next_run_at <= now() and e.owner_run_id is null
+    and e.status in ('active', 'waiting_limit') and e.next_run_at <= now() and e.owner_run_id is null
   order by (e.touch_count > 0) desc, e.next_run_at
   limit 50                      -- per sender, per tick
   for update skip locked        -- safe with several replicas
 ) e;
+-- the claim sets status = 'active', so an enrollment held by the daily limit runs again;
 -- each claimed id is advanced in its own transaction (section 6.2)
 ```
 

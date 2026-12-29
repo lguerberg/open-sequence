@@ -92,7 +92,9 @@ export class DrizzleEnrollmentRepository implements EnrollmentRepository {
   /**
    * Fair claim: up to `perSender` due enrollments per sender, follow-ups first, SKIP LOCKED so
    * several planners never fight. The claim token goes into owner_run_id so a crashed planner's
-   * claims are released by the reaper. The lateral join is the one query Drizzle cannot express.
+   * claims are released by the reaper. A row held by the daily limit is claimed when its retry is
+   * due and becomes active again, because advance only moves active rows; the executor holds it
+   * again if the cap is still full. The lateral join is the one query Drizzle cannot express.
    */
   async claimDue(now: Date, perSender: number, maxTotal: number): Promise<{ token: string; ids: string[] }> {
     const token = `plan_${now.getTime().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -102,17 +104,17 @@ export class DrizzleEnrollmentRepository implements EnrollmentRepository {
       with claimed as (
         select e.id
         from (select distinct sender_id from seq.enrollments
-              where status = 'active' and next_run_at <= ${at} and owner_run_id is null) u
+              where status in ('active', 'waiting_limit') and next_run_at <= ${at} and owner_run_id is null) u
         cross join lateral (
           select id from seq.enrollments e
-          where e.sender_id = u.sender_id and e.status = 'active' and e.next_run_at <= ${at} and e.owner_run_id is null
+          where e.sender_id = u.sender_id and e.status in ('active', 'waiting_limit') and e.next_run_at <= ${at} and e.owner_run_id is null
           order by (e.touch_count > 0) desc, e.next_run_at
           limit ${perSender}
           for update skip locked
         ) e
         limit ${maxTotal}
       )
-      update seq.enrollments set owner_run_id = ${token}, updated_at = now()
+      update seq.enrollments set status = 'active', owner_run_id = ${token}, updated_at = now()
       where id in (select id from claimed)
       returning id
     `);

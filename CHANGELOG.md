@@ -4,6 +4,12 @@ What changed in each release, one section per version.
 
 The API is additive: fields and endpoints are added, nothing is removed or repurposed without a new version path, and a definition's `schema_version` is read forever. A deprecation is marked on the affected page with a callout and a date. OpenSequence is pre-1.0, so a minor version may still change the API; this file says when it does.
 
+## 0.3.8
+
+- Fix: an enrollment held by the sender's daily limit (`waiting_limit`) is now retried an hour later, as documented. The planner only claimed `active` enrollments, so a held one never moved again unless it was resumed by hand. If the cap is still full, the step waits one more hour.
+- Before upgrading: every enrollment already in `waiting_limit` with a past `next_run_at` becomes due at once. Pause the ones you do not want to send late.
+- No migration. SDK unchanged (0.3.0).
+
 ## 0.3.7
 
 - Fix: a reply matched outside a thread (`match_replies_outside_thread`) now goes to the right contact when several contacts share the address, for example one from a CRM sync and one from an import. The contact the sender is running a sequence for wins, then any contact with an active enrollment, then the oldest. Before this the lookup took whichever row Postgres returned first, so the reply could land on a contact with no enrollment and exit nothing.
